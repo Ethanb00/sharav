@@ -4,15 +4,10 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Low-severity SSRF via the Cloudflare Images-binding image-transform endpoint, never wired up here (default imageService \"compile\", astro:assets unused) -- not reachable even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in a patched @astrojs/cloudflare; applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
-  },
-  "@npmcli/move-file@transitive": {
-   "fixAvailable": true,
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW node in the already-tracked @wix/cli->node-gyp CLI-tooling-only chain (see node-gyp@transitive, @wix/cli@transitive). devDependency only, pure build tooling never shipped to or executed on the production server; native builds are already skipped via --ignore-scripts. Re-verified: @wix/cli latest (1.2.8) still depends on node-gyp@^8.4.1, which still pulls this vulnerable range -- no real fix path available upstream yet. Blocked."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Low-severity SSRF via the Cloudflare Images-binding image-transform endpoint, never wired up here (default imageService \"compile\", astro:assets unused) -- not reachable even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in a patched @astrojs/cloudflare; applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "@tootallnate/once@GHSA-vpq2-c234-7xj6": {
    "fixAvailable": {
@@ -36,19 +31,19 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "devDependency; no own advisory; inherits from @astrojs/cloudflare and astro, both resolved by this run's upgrade. @wix/astro-wix-hosting-adapter@3.0.1 applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "devDependency; no own advisory; inherits from @astrojs/cloudflare and astro, both resolved by this run's upgrade. @wix/astro-wix-hosting-adapter@3.0.1 applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "@wix/astro@transitive": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro",
-    "version": "3.1.0"
+    "version": "3.1.1"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "No own advisory; inherits from astro. npm's prior fixAvailable (@wix/astro@1.0.4) was a stale pre-peer-dep-pin release, not a real path -- the real fix is @wix/astro@3.0.0 (peer-pins astro ^7.2.0, released since the last review), applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). [State update 2026-10-26]: fixAvailable target bumped to 3.1.0 (was {\"name\":\"@wix/astro\",\"version\":\"3.0.1\",\"isSemVerMajor\":true}); no change needed to the open PR, same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "No own advisory; inherits from astro. npm's prior fixAvailable (@wix/astro@1.0.4) was a stale pre-peer-dep-pin release, not a real path -- the real fix is @wix/astro@3.0.0 (peer-pins astro ^7.2.0, released since the last review), applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). [State update 2026-10-26]: fixAvailable target bumped to 3.1.0 (was {\"name\":\"@wix/astro\",\"version\":\"3.0.1\",\"isSemVerMajor\":true}); no change needed to the open PR, same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro@3.1.1 (was @wix/astro@3.1.0); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "@wix/cli@transitive": {
    "fixAvailable": {
@@ -81,100 +76,100 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "Critical (RCE via AVIF). astro:assets/<Image>/getImage() remain unused anywhere in src/ (re-confirmed by grep), so this pipeline never executed even while blocked -- but the fix is now available and applied via PR #14 (astro 5.8->7.3.5, coordinated with the @wix/astro* 3.0.0 bump that removes the astro-5.x peer-dependency pin). No longer blocked. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Critical (RCE via AVIF). astro:assets/<Image>/getImage() remain unused anywhere in src/ (re-confirmed by grep), so this pipeline never executed even while blocked -- but the fix is now available and applied via PR #14 (astro 5.8->7.3.5, coordinated with the @wix/astro* 3.0.0 bump that removes the astro-5.x peer-dependency pin). No longer blocked. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-2pvr-wf23-7pc7": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "No custom prerendered 404/500 error pages exist in src/pages, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "No custom prerendered 404/500 error pages exist in src/pages, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-376h-93r7-7g6f": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "astro.config.mjs sets no `base` option, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "astro.config.mjs sets no `base` option, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-4g3v-8h47-v7g6": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "No View Transitions usage anywhere in src/, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "No View Transitions usage anywhere in src/, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-7pw4-f3q4-r2p2": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "No Astro transition:* directives or ClientRouter/ViewTransitions usage, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "No Astro transition:* directives or ClientRouter/ViewTransitions usage, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-8hv8-536x-4wqp": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "Only one static, unnamed <slot /> exists, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Only one static, unnamed <slot /> exists, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-98hj-9722-w3j8": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW. Moderate: reflected/stored XSS via unescaped <script>/<style> tag content in JSX/MDX rendering, fixed in astro 7.3.2. This project has no .mdx files and no @astrojs/mdx dependency anywhere in package.json -- confirmed by find/grep. Not reachable regardless. Fix already covered by open PR #14 (astro->7.4.1, within its \"astro\": \"^7.3.5\" caret range); no change needed to that PR. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Moderate: reflected/stored XSS via unescaped <script>/<style> tag content in JSX/MDX rendering, fixed in astro 7.3.2. This project has no .mdx files and no @astrojs/mdx dependency anywhere in package.json -- confirmed by find/grep. Not reachable regardless. Fix already covered by open PR #14 (astro->7.4.1, within its \"astro\": \"^7.3.5\" caret range); no change needed to that PR. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-f48w-9m4c-m7f5": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "No spread-props usage in any component, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "No spread-props usage in any component, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-j687-52p2-xcff": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "Runtime dep (SSR). define:vars is used once (index.astro hero rotator) but only with site-owner content-collection data, never request-controlled input -- not reachable even while blocked. Fix now available via PR #14 (astro->7.3.5); the long-standing @wix/astro-wix-hosting-adapter peer-dep blocker on astro>=6 is resolved now that it ships a 3.0.0 major supporting astro ^7.2.0. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Runtime dep (SSR). define:vars is used once (index.astro hero rotator) but only with site-owner content-collection data, never request-controlled input -- not reachable even while blocked. Fix now available via PR #14 (astro->7.3.5); the long-standing @wix/astro-wix-hosting-adapter peer-dep blocker on astro>=6 is resolved now that it ships a 3.0.0 major supporting astro ^7.2.0. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-jrpj-wcv7-9fh9": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "No spread-props ({...x}) usage in any .astro component, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "No spread-props ({...x}) usage in any .astro component, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "astro@GHSA-xr5h-phrj-8vxv": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "Server islands (server:defer) are not used anywhere in src/, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Server islands (server:defer) are not used anywhere in src/, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "brace-expansion@GHSA-6j4f-fj2g-mc7p": {
    "fixAvailable": true,
@@ -239,10 +234,10 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "Build-time only (via vite, used by @astrojs/react's bundler); esbuild's dev server is never present in shipped bundles -- not reachable even while blocked. Fix now available: astro@7.3.5 (applied via PR #14) pulls in a vite version with a patched esbuild. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Build-time only (via vite, used by @astrojs/react's bundler); esbuild's dev server is never present in shipped bundles -- not reachable even while blocked. Fix now available: astro@7.3.5 (applied via PR #14) pulls in a vite version with a patched esbuild. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "fast-uri@GHSA-333x-w4r6-6crp": {
    "fixAvailable": true,
@@ -278,15 +273,6 @@
    "fixAvailable": true,
    "lastReviewedAt": "2026-10-26",
    "verdict": "NEW. Same @astrojs/check devDependency-only chain as the other fast-uri findings -- not reachable in production. Fixed alongside them via PR #12's override bump to 3.1.9."
-  },
-  "glob@transitive": {
-   "fixAvailable": {
-    "isSemVerMajor": true,
-    "name": "@wix/cli",
-    "version": "1.0.1"
-   },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW node in the already-tracked @wix/cli->node-gyp CLI-tooling-only chain (see node-gyp@transitive, @wix/cli@transitive). devDependency only, pure build tooling never shipped to or executed on the production server; native builds are already skipped via --ignore-scripts. Re-verified: @wix/cli latest (1.2.8) still depends on node-gyp@^8.4.1, which still pulls this vulnerable range -- no real fix path available upstream yet. Blocked."
   },
   "http-proxy-agent@transitive": {
    "fixAvailable": {
@@ -340,19 +326,10 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "No own advisory; inherits from sharp/undici/ws. Simulates the Cloudflare Workers runtime for local dev/preview only -- production traffic runs on Cloudflare's real infrastructure, not reachable even while blocked. Fix now available via @wix/astro-wix-hosting-adapter@3.0.1's updated wrangler/miniflare range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
-  },
-  "minimatch@GHSA-g3hv-75wg-m249": {
-   "fixAvailable": {
-    "isSemVerMajor": true,
-    "name": "@wix/cli",
-    "version": "1.0.1"
-   },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW node in the already-tracked @wix/cli->node-gyp CLI-tooling-only chain (see node-gyp@transitive, @wix/cli@transitive). devDependency only, pure build tooling never shipped to or executed on the production server; native builds are already skipped via --ignore-scripts. Re-verified: @wix/cli latest (1.2.8) still depends on node-gyp@^8.4.1, which still pulls this vulnerable range -- no real fix path available upstream yet. Blocked."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "No own advisory; inherits from sharp/undici/ws. Simulates the Cloudflare Workers runtime for local dev/preview only -- production traffic runs on Cloudflare's real infrastructure, not reachable even while blocked. Fix now available via @wix/astro-wix-hosting-adapter@3.0.1's updated wrangler/miniflare range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "node-gyp@transitive": {
    "fixAvailable": {
@@ -363,41 +340,32 @@
    "lastReviewedAt": "2026-09-26",
    "verdict": "No own advisory; root of the @wix/cli CLI-tooling-only chain (pulls in vulnerable tar/make-fetch-happen). Never shipped or run on the server; native builds already skipped via --ignore-scripts. Blocked the same way."
   },
-  "rimraf@transitive": {
-   "fixAvailable": {
-    "isSemVerMajor": true,
-    "name": "@wix/cli",
-    "version": "1.0.1"
-   },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW node in the already-tracked @wix/cli->node-gyp CLI-tooling-only chain (see node-gyp@transitive, @wix/cli@transitive). devDependency only, pure build tooling never shipped to or executed on the production server; native builds are already skipped via --ignore-scripts. Re-verified: @wix/cli latest (1.2.8) still depends on node-gyp@^8.4.1, which still pulls this vulnerable range -- no real fix path available upstream yet. Blocked."
-  },
   "sharp@GHSA-f88m-g3jw-g9cj": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "Two paths, both unreachable regardless: astro:assets (confirmed unused in src/) and miniflare's local-dev-only simulation; Cloudflare Workers production never executes sharp at runtime either way. Fix now available via astro@7.3.5's updated sharp range, applied via PR #14. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Two paths, both unreachable regardless: astro:assets (confirmed unused in src/) and miniflare's local-dev-only simulation; Cloudflare Workers production never executes sharp at runtime either way. Fix now available via astro@7.3.5's updated sharp range, applied via PR #14. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "sharp@GHSA-rgj7-g3m4-5g8c": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "Same dual unreachable path as GHSA-f88m-g3jw-g9cj (libheif vuln). Fix now available via astro@7.3.5's updated sharp range, applied via PR #14. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Same dual unreachable path as GHSA-f88m-g3jw-g9cj (libheif vuln). Fix now available via astro@7.3.5's updated sharp range, applied via PR #14. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "sharp@GHSA-wq5f-xc86-pv6w": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "Same dual unreachable path as the other sharp findings (librsvg vuln): astro:assets is unused in src/, and Cloudflare Workers production never executes sharp at runtime regardless (miniflare's local-dev-only simulation is the only other path). Fix now available via astro@7.3.8's updated sharp range, applied via open PR #14 (astro->7.3.x upgrade). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Same dual unreachable path as the other sharp findings (librsvg vuln): astro:assets is unused in src/, and Cloudflare Workers production never executes sharp at runtime regardless (miniflare's local-dev-only simulation is the only other path). Fix now available via astro@7.3.8's updated sharp range, applied via open PR #14 (astro->7.3.x upgrade). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "smol-toml@GHSA-r4xh-jqrq-34v2": {
    "fixAvailable": true,
@@ -531,316 +499,316 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-2jfj-6hjv-fm6j": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-2m5v-pch6-74hx": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-2mjp-6q6p-2qxm": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-35p6-xmwp-9g52": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-3wwx-pv8p-q78v": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-3xpg-4rpp-hhhm": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-4992-7rv2-5pvq": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-4cwx-7wf7-3272": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-4qv8-2p9j-2685": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "NEW. Two separate undici copies in this tree: (1) miniflare/wrangler's bundled copy, local-dev-only Cloudflare Workers simulation, blocked pending @wix/astro-wix-hosting-adapter's major bump -- same as the other miniflare-path undici findings, covered by open PR #14 (now targeting 3.0.4) with no change needed; (2) unifont's copy (astro's experimental font-fetching feature, build-time only, and this project doesn't even configure that feature) -- fixed via override bump to 8.12.3, pushed to open PR #12, satisfies unifont's declared ^8.0.0 range, no major bump, build-verified. Not reachable via either path."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Two separate undici copies in this tree: (1) miniflare/wrangler's bundled copy, local-dev-only Cloudflare Workers simulation, blocked pending @wix/astro-wix-hosting-adapter's major bump -- same as the other miniflare-path undici findings, covered by open PR #14 (now targeting 3.0.4) with no change needed; (2) unifont's copy (astro's experimental font-fetching feature, build-time only, and this project doesn't even configure that feature) -- fixed via override bump to 8.12.3, pushed to open PR #12, satisfies unifont's declared ^8.0.0 range, no major bump, build-verified. Not reachable via either path. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-4w7w-5xrc-9h26": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-55wc-3pg8-jfw6": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-8436-99hf-9mmv": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-8xcm-r25x-g524": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-9fm3-97px-rjf6": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-f269-vfmq-vjvj": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-f72v-6w45-q472": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "NEW. Same dual-path analysis as GHSA-4qv8-2p9j-2685: miniflare's copy blocked via PR #14 (3.0.4), unifont's copy fixed via PR #12's override to 8.12.3. Not reachable via either path."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Same dual-path analysis as GHSA-4qv8-2p9j-2685: miniflare's copy blocked via PR #14 (3.0.4), unifont's copy fixed via PR #12's override to 8.12.3. Not reachable via either path. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-g8m3-5g58-fq7m": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-g9mf-h72j-4rw9": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-jr45-8vmc-qm54": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-m8rv-5g2x-5cg5": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-p88m-4jfj-68fv": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-pmjh-fq2x-6v4x": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-pr7r-676h-xcf6": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-qrxm-fqhp-jwvm": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Same dual-path analysis as the other undici findings: miniflare's bundled copy (node_modules/miniflare/node_modules/undici@7.14.0, via @wix/astro-wix-hosting-adapter->wrangler->miniflare, devDependency simulating the Cloudflare Workers runtime for local `wix dev`/preview only) is blocked pending @wix/astro-wix-hosting-adapter's major bump, covered by open PR #14 (now targeting 3.0.4). unifont's copy (node_modules/undici@8.10.0, via astro->unifont, range >=8.0.0 <8.12.2) is fixed by open PR #12's npm override pinning unifont's undici to 8.12.3. Not reachable in production via either path; both paths already covered by existing open PRs, no new PR needed. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-r53p-7pc4-xj5r": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-rfgv-xxqx-mfg5": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-rx4f-c7p8-82vq": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-v3r7-h72x-cjcm": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-v9p9-hfj2-hcw8": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-vp8m-p9jh-q5pm": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-vrm6-8vpv-qv8q": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-vxpw-j846-p89q": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-w293-vg96-wgc3": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Via wrangler/miniflare (devDependency), which only simulates the Cloudflare Workers runtime for local `wix dev`/preview -- production traffic runs on Cloudflare's real infrastructure, not reachable in production even while blocked. Fix now available: @wix/astro-wix-hosting-adapter@3.0.1 pulls in an updated undici range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically) (coordinated astro 7 / @wix/astro* 3.x upgrade). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "undici@GHSA-xjj6-f33q-929c": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "NEW. Same dual-path analysis as GHSA-4qv8-2p9j-2685: miniflare's copy blocked via PR #14 (3.0.4), unifont's copy fixed via PR #12's override to 8.12.3. Not reachable via either path."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Same dual-path analysis as GHSA-4qv8-2p9j-2685: miniflare's copy blocked via PR #14 (3.0.4), unifont's copy fixed via PR #12's override to 8.12.3. Not reachable via either path. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "vite@GHSA-587h-7wmj-h5pm": {
    "fixAvailable": true,
@@ -871,46 +839,46 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "No own advisory; inherits from miniflare (local-dev-only Workers simulation). Fix now available via @wix/astro-wix-hosting-adapter@3.0.1's updated wrangler range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "No own advisory; inherits from miniflare (local-dev-only Workers simulation). Fix now available via @wix/astro-wix-hosting-adapter@3.0.1's updated wrangler range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "ws@GHSA-58qx-3vcg-4xpx": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Same wrangler/miniflare local-dev-only chain as undici -- not reachable in production even while blocked. Fix now available via @wix/astro-wix-hosting-adapter@3.0.1's updated ws range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Same wrangler/miniflare local-dev-only chain as undici -- not reachable in production even while blocked. Fix now available via @wix/astro-wix-hosting-adapter@3.0.1's updated ws range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "ws@GHSA-96hv-2xvq-fx4p": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "@wix/astro-wix-hosting-adapter",
-    "version": "3.0.4"
+    "version": "3.0.5"
    },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "Same wrangler/miniflare local-dev-only chain as undici -- not reachable in production even while blocked. Fix now available via @wix/astro-wix-hosting-adapter@3.0.1's updated ws range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "Same wrangler/miniflare local-dev-only chain as undici -- not reachable in production even while blocked. Fix now available via @wix/astro-wix-hosting-adapter@3.0.1's updated ws range, applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically). Upstream @wix/astro-wix-hosting-adapter patch is now 3.0.4 (was 3.0.2 at last review) -- still within PR #14's \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to @wix/astro-wix-hosting-adapter@3.0.5 (was @wix/astro-wix-hosting-adapter@3.0.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "zod-to-ts@transitive": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW. No own advisory; inherits from zod (GHSA-mrhx-c7xc-m3w5). Only used by astro's own content-collection type-generation tooling (`astro sync`/`astro check`), a devDependency-path build/IDE tool, never invoked by the production build or executed on the server. Not reachable. Covered by open PR #14's astro bump to 7.4.1. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. No own advisory; inherits from zod (GHSA-mrhx-c7xc-m3w5). Only used by astro's own content-collection type-generation tooling (`astro sync`/`astro check`), a devDependency-path build/IDE tool, never invoked by the production build or executed on the server. Not reachable. Covered by open PR #14's astro bump to 7.4.1. Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   },
   "zod@GHSA-mrhx-c7xc-m3w5": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.4"
+    "version": "7.4.7"
    },
-   "lastReviewedAt": "2026-11-02",
-   "verdict": "NEW. Memory-exhaustion DoS via oversized constrained collections, fixed at zod 4.6.6 -- npm's merged audit range (<4.6.6) covers every zod copy in this tree regardless of major version, since the underlying flaw predates the 3.x/4.x split. Four copies here: (1) astro's and (2) miniflare's own bundled zod@3.25.76, used for this app's Astro content-collection schema (src/content.config.ts, a glob loader over site-owner-authored Markdown files under src/data/content) -- build-time only, no attacker input reaches it; covered by open PR #14's astro bump to 7.4.1. (3) @wix/feedback-loop-structure's zod@3.23.8 -- unused, see @wix/dashboard finding above. (4) The root-hoisted zod@4.4.3, required (^4.3.6) by 100+ @wix/auto_sdk_* packages that back this app's real, actively-used @wix/forms SDK -- this app's own API routes (src/pages/api/{preorder,newsletter,catering}.ts) do call `submissions.createSubmission()` with attacker-controlled request-body data, so this looked like a plausible reachable path. Checked directly: @wix/auto_sdk_forms_submissions bundles a zod-based schemas.js, but grepping the entire @wix/* dependency tree found zero imports of ./schemas from any package's actual runtime request-building code (index.js) -- the zod validation is dead code, never invoked when these SDK functions run. Not reachable via this path either. A real, safe fix for copy (4) is NOT currently applied: a blanket top-level `zod` override would force astro's and miniflare's own hard ^3.25.76 dependency onto a 4.x release, violating their declared range and risking real breakage (zod v3->v4 is an incompatible API change); scoping an override per-parent to avoid that is impractical across 100+ @wix/auto_sdk_* packages. Blocked until either astro drops its own zod v3 pin or @wix/auto_sdk_* bumps past zod v4.6.6 on its own (re-check next run). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-09",
+   "verdict": "NEW. Memory-exhaustion DoS via oversized constrained collections, fixed at zod 4.6.6 -- npm's merged audit range (<4.6.6) covers every zod copy in this tree regardless of major version, since the underlying flaw predates the 3.x/4.x split. Four copies here: (1) astro's and (2) miniflare's own bundled zod@3.25.76, used for this app's Astro content-collection schema (src/content.config.ts, a glob loader over site-owner-authored Markdown files under src/data/content) -- build-time only, no attacker input reaches it; covered by open PR #14's astro bump to 7.4.1. (3) @wix/feedback-loop-structure's zod@3.23.8 -- unused, see @wix/dashboard finding above. (4) The root-hoisted zod@4.4.3, required (^4.3.6) by 100+ @wix/auto_sdk_* packages that back this app's real, actively-used @wix/forms SDK -- this app's own API routes (src/pages/api/{preorder,newsletter,catering}.ts) do call `submissions.createSubmission()` with attacker-controlled request-body data, so this looked like a plausible reachable path. Checked directly: @wix/auto_sdk_forms_submissions bundles a zod-based schemas.js, but grepping the entire @wix/* dependency tree found zero imports of ./schemas from any package's actual runtime request-building code (index.js) -- the zod validation is dead code, never invoked when these SDK functions run. Not reachable via this path either. A real, safe fix for copy (4) is NOT currently applied: a blanket top-level `zod` override would force astro's and miniflare's own hard ^3.25.76 dependency onto a 4.x release, violating their declared range and risking real breakage (zod v3->v4 is an incompatible API change); scoping an override per-parent to avoid that is impractical across 100+ @wix/auto_sdk_* packages. Blocked until either astro drops its own zod v3 pin or @wix/auto_sdk_* bumps past zod v4.6.6 on its own (re-check next run). Upstream astro patch is now 7.4.4 (was 7.4.1 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before. [State update 2026-11-09]: fixAvailable target bumped to astro@7.4.7 (was astro@7.4.4); still within PR #14's caret range for that package, so no change needed to the open PR; same reachability analysis as before."
   }
  }
 }
