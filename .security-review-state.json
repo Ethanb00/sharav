@@ -67,119 +67,119 @@
   "astro@GHSA-26w7-cxv4-gfx2": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "Critical (RCE via AVIF). astro:assets/<Image>/getImage() remain unused anywhere in src/ (re-confirmed by grep), so this pipeline never executed even while blocked -- but the fix is now available and applied via PR #14 (astro 5.8->7.3.5, coordinated with the @wix/astro* 3.0.0 bump that removes the astro-5.x peer-dependency pin). No longer blocked. Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "Critical (RCE via AVIF). astro:assets/<Image>/getImage() remain unused anywhere in src/ (re-confirmed by grep), so this pipeline never executed even while blocked -- but the fix is now available and applied via PR #14 (astro 5.8->7.3.5, coordinated with the @wix/astro* 3.0.0 bump that removes the astro-5.x peer-dependency pin). No longer blocked. Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-2pvr-wf23-7pc7": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "No custom prerendered 404/500 error pages exist in src/pages, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "No custom prerendered 404/500 error pages exist in src/pages, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-376h-93r7-7g6f": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "astro.config.mjs sets no `base` option, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "astro.config.mjs sets no `base` option, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-4g3v-8h47-v7g6": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "No View Transitions usage anywhere in src/, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "No View Transitions usage anywhere in src/, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-7pw4-f3q4-r2p2": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "No Astro transition:* directives or ClientRouter/ViewTransitions usage, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "No Astro transition:* directives or ClientRouter/ViewTransitions usage, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-8hv8-536x-4wqp": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "Only one static, unnamed <slot /> exists, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "Only one static, unnamed <slot /> exists, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-98hj-9722-w3j8": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "NEW. Moderate: reflected/stored XSS via unescaped <script>/<style> tag content in JSX/MDX rendering, fixed in astro 7.3.2. This project has no .mdx files and no @astrojs/mdx dependency anywhere in package.json -- confirmed by find/grep. Not reachable regardless. Fix already covered by open PR #14 (astro->7.4.1, within its \"astro\": \"^7.3.5\" caret range); no change needed to that PR. Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "NEW. Moderate: reflected/stored XSS via unescaped <script>/<style> tag content in JSX/MDX rendering, fixed in astro 7.3.2. This project has no .mdx files and no @astrojs/mdx dependency anywhere in package.json -- confirmed by find/grep. Not reachable regardless. Fix already covered by open PR #14 (astro->7.4.1, within its \"astro\": \"^7.3.5\" caret range); no change needed to that PR. Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-f48w-9m4c-m7f5": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "No spread-props usage in any component, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "No spread-props usage in any component, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-j687-52p2-xcff": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "Runtime dep (SSR). define:vars is used once (index.astro hero rotator) but only with site-owner content-collection data, never request-controlled input -- not reachable even while blocked. Fix now available via PR #14 (astro->7.3.5); the long-standing @wix/astro-wix-hosting-adapter peer-dep blocker on astro>=6 is resolved now that it ships a 3.0.0 major supporting astro ^7.2.0. Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "Runtime dep (SSR). define:vars is used once (index.astro hero rotator) but only with site-owner content-collection data, never request-controlled input -- not reachable even while blocked. Fix now available via PR #14 (astro->7.3.5); the long-standing @wix/astro-wix-hosting-adapter peer-dep blocker on astro>=6 is resolved now that it ships a 3.0.0 major supporting astro ^7.2.0. Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-jrpj-wcv7-9fh9": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "No spread-props ({...x}) usage in any .astro component, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "No spread-props ({...x}) usage in any .astro component, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "astro@GHSA-mh32-jxcr-mh9f": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "NEW. Low severity: XSS via attribute injection in dynamic tag names (Astro's `<Tag>` dynamic-component-name pattern), fixed in astro <=7.4.4. Grepped src/ for dynamic tag name usage (`<Tag>`/capitalized-variable-as-tag patterns, Astro.createElement, h()) -- none found; this project's only unescaped-HTML sinks are two static `set:html` usages (unrelated vulnerability class) in src/pages/index.astro. Not reachable. Fix already covered by open PR #14 (astro bumped to the ^7.3.5 caret range, now resolving to 7.4.12 upstream, which includes this patch); no change needed to that PR."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "NEW. Low severity: XSS via attribute injection in dynamic tag names (Astro's `<Tag>` dynamic-component-name pattern), fixed in astro <=7.4.4. Grepped src/ for dynamic tag name usage (`<Tag>`/capitalized-variable-as-tag patterns, Astro.createElement, h()) -- none found; this project's only unescaped-HTML sinks are two static `set:html` usages (unrelated vulnerability class) in src/pages/index.astro. Not reachable. Fix already covered by open PR #14 (astro bumped to the ^7.3.5 caret range, now resolving to 7.4.13 upstream (was 7.4.12 at last review), which includes this patch); no change needed to that PR."
   },
   "astro@GHSA-r3h5-4585-7x3w": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "NEW. Moderate: @astrojs/node's image endpoint can read files from a case-variant sibling of the output directory on case-sensitive filesystems. This project uses @wix/astro-wix-hosting-adapter wrapping @astrojs/cloudflare -- confirmed @astrojs/node is not a dependency anywhere in package.json. Not reachable regardless of astro version. Fix already covered by open PR #14 (astro ^7.3.5, resolving to 7.4.12); no change needed to that PR."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "NEW. Moderate: @astrojs/node's image endpoint can read files from a case-variant sibling of the output directory on case-sensitive filesystems. This project uses @wix/astro-wix-hosting-adapter wrapping @astrojs/cloudflare -- confirmed @astrojs/node is not a dependency anywhere in package.json. Not reachable regardless of astro version. Fix already covered by open PR #14 (astro ^7.3.5, resolving to 7.4.13, was 7.4.12 at last review); no change needed to that PR."
   },
   "astro@GHSA-xr5h-phrj-8vxv": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "Server islands (server:defer) are not used anywhere in src/, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "Server islands (server:defer) are not used anywhere in src/, so not reachable even while blocked -- fix now available via PR #14 (astro->7.3.5). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "brace-expansion@GHSA-6j4f-fj2g-mc7p": {
    "fixAvailable": true,
@@ -239,11 +239,11 @@
   "esbuild@GHSA-g7r4-m6w7-qqqr": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "Build-time only (via vite, used by @astrojs/react's bundler); esbuild's dev server is never present in shipped bundles -- not reachable even while blocked. Fix now available: astro@7.3.5 (applied via PR #14) pulls in a vite version with a patched esbuild. Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "Build-time only (via vite, used by @astrojs/react's bundler); esbuild's dev server is never present in shipped bundles -- not reachable even while blocked. Fix now available: astro@7.3.5 (applied via PR #14) pulls in a vite version with a patched esbuild. Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "fast-uri@GHSA-333x-w4r6-6crp": {
    "fixAvailable": true,
@@ -337,29 +337,29 @@
   "sharp@GHSA-f88m-g3jw-g9cj": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "Two paths, both unreachable regardless: astro:assets (confirmed unused in src/) and miniflare's local-dev-only simulation; Cloudflare Workers production never executes sharp at runtime either way. Fix now available via astro@7.3.5's updated sharp range, applied via PR #14. Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "Two paths, both unreachable regardless: astro:assets (confirmed unused in src/) and miniflare's local-dev-only simulation; Cloudflare Workers production never executes sharp at runtime either way. Fix now available via astro@7.3.5's updated sharp range, applied via PR #14. Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "sharp@GHSA-rgj7-g3m4-5g8c": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "Same dual unreachable path as GHSA-f88m-g3jw-g9cj (libheif vuln). Fix now available via astro@7.3.5's updated sharp range, applied via PR #14. Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "Same dual unreachable path as GHSA-f88m-g3jw-g9cj (libheif vuln). Fix now available via astro@7.3.5's updated sharp range, applied via PR #14. Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "sharp@GHSA-wq5f-xc86-pv6w": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "Same dual unreachable path as the other sharp findings (librsvg vuln): astro:assets is unused in src/, and Cloudflare Workers production never executes sharp at runtime regardless (miniflare's local-dev-only simulation is the only other path). Fix now available via astro@7.3.8's updated sharp range, applied via open PR #14 (astro->7.3.x upgrade). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "Same dual unreachable path as the other sharp findings (librsvg vuln): astro:assets is unused in src/, and Cloudflare Workers production never executes sharp at runtime regardless (miniflare's local-dev-only simulation is the only other path). Fix now available via astro@7.3.8's updated sharp range, applied via open PR #14 (astro->7.3.x upgrade). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "smol-toml@GHSA-r4xh-jqrq-34v2": {
    "fixAvailable": true,
@@ -811,20 +811,20 @@
   "zod-to-ts@transitive": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "NEW. No own advisory; inherits from zod (GHSA-mrhx-c7xc-m3w5). Only used by astro's own content-collection type-generation tooling (`astro sync`/`astro check`), a devDependency-path build/IDE tool, never invoked by the production build or executed on the server. Not reachable. Covered by open PR #14's astro bump to 7.4.1. Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "NEW. No own advisory; inherits from zod (GHSA-mrhx-c7xc-m3w5). Only used by astro's own content-collection type-generation tooling (`astro sync`/`astro check`), a devDependency-path build/IDE tool, never invoked by the production build or executed on the server. Not reachable. Covered by open PR #14's astro bump to 7.4.1. Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   },
   "zod@GHSA-mrhx-c7xc-m3w5": {
    "fixAvailable": {
     "name": "astro",
-    "version": "7.4.12",
+    "version": "7.4.13",
     "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-11-16",
-   "verdict": "NEW. Memory-exhaustion DoS via oversized constrained collections, fixed at zod 4.6.6 -- npm's merged audit range (<4.6.6) covers every zod copy in this tree regardless of major version, since the underlying flaw predates the 3.x/4.x split. Four copies here: (1) astro's and (2) miniflare's own bundled zod@3.25.76, used for this app's Astro content-collection schema (src/content.config.ts, a glob loader over site-owner-authored Markdown files under src/data/content) -- build-time only, no attacker input reaches it; covered by open PR #14's astro bump to 7.4.1. (3) @wix/feedback-loop-structure's zod@3.23.8 -- unused, see @wix/dashboard finding above. (4) The root-hoisted zod@4.4.3, required (^4.3.6) by 100+ @wix/auto_sdk_* packages that back this app's real, actively-used @wix/forms SDK -- this app's own API routes (src/pages/api/{preorder,newsletter,catering}.ts) do call `submissions.createSubmission()` with attacker-controlled request-body data, so this looked like a plausible reachable path. Checked directly: @wix/auto_sdk_forms_submissions bundles a zod-based schemas.js, but grepping the entire @wix/* dependency tree found zero imports of ./schemas from any package's actual runtime request-building code (index.js) -- the zod validation is dead code, never invoked when these SDK functions run. Not reachable via this path either. A real, safe fix for copy (4) is NOT currently applied: a blanket top-level `zod` override would force astro's and miniflare's own hard ^3.25.76 dependency onto a 4.x release, violating their declared range and risking real breakage (zod v3->v4 is an incompatible API change); scoping an override per-parent to avoid that is impractical across 100+ @wix/auto_sdk_* packages. Blocked until either astro drops its own zod v3 pin or @wix/auto_sdk_* bumps past zod v4.6.6 on its own (re-check next run). Upstream astro patch is now 7.4.12 (was 7.4.4 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
+   "lastReviewedAt": "2026-11-23",
+   "verdict": "NEW. Memory-exhaustion DoS via oversized constrained collections, fixed at zod 4.6.6 -- npm's merged audit range (<4.6.6) covers every zod copy in this tree regardless of major version, since the underlying flaw predates the 3.x/4.x split. Four copies here: (1) astro's and (2) miniflare's own bundled zod@3.25.76, used for this app's Astro content-collection schema (src/content.config.ts, a glob loader over site-owner-authored Markdown files under src/data/content) -- build-time only, no attacker input reaches it; covered by open PR #14's astro bump to 7.4.1. (3) @wix/feedback-loop-structure's zod@3.23.8 -- unused, see @wix/dashboard finding above. (4) The root-hoisted zod@4.4.3, required (^4.3.6) by 100+ @wix/auto_sdk_* packages that back this app's real, actively-used @wix/forms SDK -- this app's own API routes (src/pages/api/{preorder,newsletter,catering}.ts) do call `submissions.createSubmission()` with attacker-controlled request-body data, so this looked like a plausible reachable path. Checked directly: @wix/auto_sdk_forms_submissions bundles a zod-based schemas.js, but grepping the entire @wix/* dependency tree found zero imports of ./schemas from any package's actual runtime request-building code (index.js) -- the zod validation is dead code, never invoked when these SDK functions run. Not reachable via this path either. A real, safe fix for copy (4) is NOT currently applied: a blanket top-level `zod` override would force astro's and miniflare's own hard ^3.25.76 dependency onto a 4.x release, violating their declared range and risking real breakage (zod v3->v4 is an incompatible API change); scoping an override per-parent to avoid that is impractical across 100+ @wix/auto_sdk_* packages. Blocked until either astro drops its own zod v3 pin or @wix/auto_sdk_* bumps past zod v4.6.6 on its own (re-check next run). Upstream astro patch is now 7.4.13 (was 7.4.12 at last review) -- still within PR #14's \"astro\": \"^7.3.5\" caret range, so no change needed to that PR; same reachability analysis as before."
   }
  }
 }
