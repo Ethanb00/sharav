@@ -103,6 +103,11 @@ function priceLine(p: any): string {
 ---
 
 <Layout>
+	{site.notice && (
+		<div class="site-notice" role="status">
+			<div class="wrap">{site.notice}</div>
+		</div>
+	)}
 	<header class="site-header">
 		<div class="wrap header-inner">
 			<a href="#top" aria-label="Sharav home">
