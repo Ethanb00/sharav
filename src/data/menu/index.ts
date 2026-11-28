@@ -8,7 +8,11 @@ import type { MenuItem } from './types';
 
 export type { MenuItem };
 
-export const MENU_ITEMS: MenuItem[] = [zhug, hummus, babaGanoush, muhammara, roastedZaatarCarrot, pita];
+/**
+ * Every dish file. To add a dish: copy one of the dish files, edit it, then import it and add it
+ * to this list. To pull a dish temporarily, set `hidden: true` in its file instead.
+ */
+const ALL_ITEMS: MenuItem[] = [zhug, hummus, babaGanoush, muhammara, roastedZaatarCarrot, pita];
 
-/** Menu item content keyed by product name, so it can be joined against the live Wix Stores catalog. */
-export const MENU_BY_NAME: Record<string, MenuItem> = Object.fromEntries(MENU_ITEMS.map((item) => [item.name, item]));
+/** The dishes currently on the menu, in display order. */
+export const MENU_ITEMS: MenuItem[] = ALL_ITEMS.filter((item) => !item.hidden).sort((a, b) => a.order - b.order);
