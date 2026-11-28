@@ -1,16 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { productsV3 } from '@wix/stores';
 import { items } from '@wix/data';
 import { imgSrc } from '../lib/wix-media';
-import { MENU_BY_NAME } from '../data/menu';
+import { MENU_ITEMS } from '../data/menu';
 
 import { getEntry, render } from 'astro:content';
 const site = (await getEntry('docs', 'site'))!.data;
 const hero = (await getEntry('docs', 'hero'))!.data;
 const food = (await getEntry('docs', 'food'))!.data;
 const find = (await getEntry('docs', 'find'))!.data;
-const order = (await getEntry('docs', 'order'))!.data;
 const catering = (await getEntry('docs', 'catering'))!.data;
 const faq = (await getEntry('docs', 'faq'))!.data;
 const newsletter = (await getEntry('docs', 'newsletter'))!.data;
@@ -23,24 +21,10 @@ const chefEntry = (await getEntry('docs', 'chef'))!;
 const chef = chefEntry.data;
 const { Content: ChefContent } = await render(chefEntry);
 
-let products: any[] = [];
-try {
-	const res = await productsV3.queryProducts().limit(20).find();
-	products = res.items ?? [];
-} catch (err) {
-	console.error('Failed to load products', err);
-}
-
-// Presentation content per product — matched by name (cosmetic only; price/name are always
-// read live from Wix Stores above; copy and the dish photo come from ../data/menu/*.ts).
-const MENU_META = MENU_BY_NAME;
-
-products = [...products]
-	.filter((p) => MENU_META[p.name])
-	.sort((a, b) => MENU_META[a.name].order - MENU_META[b.name].order);
-
-const mainDishes = products.filter((p) => !MENU_META[p.name].dark);
-const darkDishes = products.filter((p) => MENU_META[p.name].dark);
+// The menu is fully defined in src/data/menu/*.ts (one file per dish: name, price, size,
+// description, photo). Edit those files to change what shows on the site.
+const mainDishes = MENU_ITEMS.filter((item) => !item.dark);
+const darkDishes = MENU_ITEMS.filter((item) => item.dark);
 
 let schedule: any[] = [];
 try {
@@ -51,7 +35,7 @@ try {
 }
 
 // Fixed hero photo — a standalone Wix Media asset, independent of the Hummus product's
-// catalog image (that one keeps coming live from Wix Stores in the dish grid below).
+// photo (set in src/data/menu/hummus.ts).
 const HERO_IMAGE_ID = 'wix:image://v1/9647c1_3bfc5b48f34c4941a07d3c5410f598bc~mv2.jpg/photo-hummus.jpg#originWidth=2475&originHeight=3094';
 const heroImage = imgSrc(HERO_IMAGE_ID, 900, 900);
 
@@ -59,23 +43,7 @@ function formatMarketDate(d: string): string {
 	return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-function formatPickupDate(d: Date): string {
-	return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
-}
-
-// Orders are always for the next upcoming market Sunday, with a second pickup option the
-// following Monday in North Bethesda for anyone who can't make the market itself.
-let nextPickup: { market: string; monday: string } | null = null;
 const marketDates: string[] = find.market_dates ?? [];
-if (marketDates.length > 0) {
-	const today = new Date();
-	today.setHours(0, 0, 0, 0);
-	const sorted = marketDates.map((d) => new Date(d)).sort((a, b) => a.getTime() - b.getTime());
-	const upcoming = sorted.find((d) => d.getTime() >= today.getTime()) ?? sorted[sorted.length - 1];
-	const monday = new Date(upcoming);
-	monday.setDate(monday.getDate() + 1);
-	nextPickup = { market: formatPickupDate(upcoming), monday: formatPickupDate(monday) };
-}
 
 // Only show market dates that haven't happened yet.
 const upcomingMarketDates: string[] = marketDates
@@ -86,19 +54,9 @@ const upcomingMarketDates: string[] = marketDates
 	})
 	.sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
 
-function priceLine(p: any): string {
-	const amount = Number(p.actualPriceRange?.minValue?.amount ?? 0);
-	const suffix: Record<string, string> = {
-		zhug: '6 oz',
-		hummus: '8 oz',
-		baba: '8 oz',
-		muhammara: '8 oz',
-		carrot: '8 oz',
-		pita: 'two',
-	};
-	const sku = MENU_META[p.name]?.sku ?? '';
-	const s = suffix[sku];
-	return s ? `$${amount.toFixed(0)} · ${s}` : `$${amount.toFixed(0)}`;
+function priceLine(item: (typeof MENU_ITEMS)[number]): string {
+	const price = `$${item.price.toFixed(0)}`;
+	return item.size ? `${price} · ${item.size}` : price;
 }
 ---
 
@@ -121,7 +79,7 @@ function priceLine(p: any): string {
 				<a href="#newsletter">Newsletter</a>
 			</nav>
 			<div class="header-actions">
-				<a href="#order" class="nav-cta">Pre-order · <span id="cart-count">0</span></a>
+				<a href="#find" class="nav-cta">Find us Sunday</a>
 				<button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
 					<span></span><span></span><span></span>
 				</button>
@@ -136,7 +94,7 @@ function priceLine(p: any): string {
 				<h1>{hero.heading_prefix} <span id="place-rotator">{hero.places[0]}</span></h1>
 				<p class="hero-sub">{hero.sub}</p>
 				<div class="hero-actions">
-					<a href="#order" class="btn btn-cream">{hero.cta_primary}</a>
+					<a href="#food" class="btn btn-cream">{hero.cta_primary}</a>
 					<a href="#find" class="btn btn-outline-cream">{hero.cta_secondary}</a>
 				</div>
 				<div class="hero-tag">{site.location_tag}</div>
@@ -154,44 +112,40 @@ function priceLine(p: any): string {
 					<h2 class="h2">{food.heading}</h2>
 					<p class="body-olive">{food.intro}</p>
 				</div>
-				<a href="#order" class="preorder-link">{food.preorder_link}</a>
+				<a href="#find" class="food-link">{food.find_link}</a>
 			</div>
 
 			<div class="food-grid">
-				{mainDishes.map((p) => {
-					const meta = MENU_META[p.name];
+				{mainDishes.map((meta) => {
 					const img = imgSrc(meta.image, 500, 460);
 					return (
-						<article class="dish-card" data-sku={meta.sku} data-name={p.name} data-price={p.actualPriceRange?.minValue?.amount ?? '0'} data-monday-available={String(meta.mondayAvailable !== false)}>
+						<article class="dish-card">
 							{img ? (
-								<img src={img} alt={p.name} class="dish-img" />
+								<img src={img} alt={meta.name} class="dish-img" />
 							) : (
 								<div class="dish-img dish-img-placeholder">
 									<div class="placeholder-label">Photo coming soon</div>
 								</div>
 							)}
 							<div class="dish-body">
-								<h3>{p.name}</h3>
+								<h3>{meta.name}</h3>
 								{meta.eyebrow && <div class={`dish-eyebrow ${meta.sku === 'zhug' ? 'mauve' : ''}`}>{meta.eyebrow}</div>}
 								<p class="dish-desc">{meta.description}</p>
-								<div class="dish-price">{priceLine(p)}</div>
-								<button type="button" class="btn btn-rust add-to-order">Add to order</button>
+								<div class="dish-price">{priceLine(meta)}</div>
 							</div>
 						</article>
 					);
 				})}
 
 				<article class="dish-stack">
-					{darkDishes.map((p) => {
-						const meta = MENU_META[p.name];
+					{darkDishes.map((meta) => {
 						return (
-							<div class={`dish-dark dish-dark-${meta.dark}`} data-sku={meta.sku} data-name={p.name} data-price={p.actualPriceRange?.minValue?.amount ?? '0'} data-monday-available={String(meta.mondayAvailable !== false)}>
+							<div class={`dish-dark dish-dark-${meta.dark}`}>
 								<div class="dish-dark-head">
-									<h3>{p.name}</h3>
-									<div class="dish-dark-price">{priceLine(p)}</div>
+									<h3>{meta.name}</h3>
+									<div class="dish-dark-price">{priceLine(meta)}</div>
 								</div>
 								<p class="dish-dark-desc">{meta.description}</p>
-								<button type="button" class="btn btn-cream-small add-to-order">Add to order</button>
 							</div>
 						);
 					})}
@@ -278,69 +232,6 @@ function priceLine(p: any): string {
 				<iframe src="https://snazzymaps.com/embed/808822" title="Map of the farmers market" loading="lazy"></iframe>
 			</div>
 		</dialog>
-
-		<!-- Order -->
-		<section id="order" class="wrap order-section">
-			<div class="order-copy">
-				<div class="eyebrow">{order.eyebrow}</div>
-				<h2 class="h2">{order.heading}</h2>
-				<p class="body-olive">{order.intro}</p>
-				{nextPickup && (
-					<div class="pickup-note">
-						<div class="eyebrow small">Ordering for pickup</div>
-						<p>{nextPickup.market} at the Olney Farmers Market, or {nextPickup.monday} in North Bethesda.</p>
-					</div>
-				)}
-				<div class="how-it-works">
-					<div class="eyebrow olive small">{order.how_it_works_label}</div>
-					<p>{order.how_it_works_text}</p>
-				</div>
-				<div class="good-to-know">
-					<div class="eyebrow small">{order.good_to_know_label}</div>
-					<p class="body-olive">{order.good_to_know_note}</p>
-					<p class="body-olive" set:html={order.good_to_know_contact_html} />
-				</div>
-			</div>
-
-			<form id="preorder-form" class="order-form" novalidate>
-				<div class="cart-block">
-					<div class="eyebrow small">Your order</div>
-					<ul class="cart-lines" id="cart-lines">
-						<li class="cart-empty" id="cart-empty">Nothing added yet - pick from the food above.</li>
-					</ul>
-					<div class="cart-subtotal">
-						<span class="eyebrow olive small">Subtotal</span>
-						<span class="cart-total" id="cart-total">$0</span>
-					</div>
-				</div>
-				{nextPickup && (
-					<div class="pickup-select">
-						<div class="eyebrow small">Pickup</div>
-						<div class="pickup-options">
-							<label class="pickup-option" data-pickup-day="sunday">
-								<input type="radio" name="pickup" value={`Market pickup - ${nextPickup.market}`} data-pickup-day="sunday" required />
-								<span class="pickup-option-name">Market pickup</span>
-								<span class="pickup-option-date">{nextPickup.market}</span>
-							</label>
-							<label class="pickup-option" data-pickup-day="monday">
-								<input type="radio" name="pickup" value={`North Bethesda pickup - ${nextPickup.monday}`} data-pickup-day="monday" />
-								<span class="pickup-option-name">North Bethesda pickup</span>
-								<span class="pickup-option-date">{nextPickup.monday}</span>
-							</label>
-						</div>
-						<p class="pickup-restriction-note" id="pickup-monday-note" hidden>Pita is only available for Sunday market pickup.</p>
-					</div>
-				)}
-				<div class="form-row-2">
-					<input type="text" name="full_name" placeholder="Name" required />
-					<input type="tel" name="phone" placeholder="Phone" required />
-				</div>
-				<input type="email" name="email" placeholder="Email" required />
-				<textarea name="notes" rows="3" placeholder="Anything else - allergies, a note"></textarea>
-				<p class="form-status" id="preorder-status" role="status"></p>
-				<button type="submit" class="btn btn-rust btn-block">Continue to payment</button>
-			</form>
-		</section>
 
 		<!-- Story -->
 		<section id="story" class="wrap story-wrap">
@@ -475,7 +366,6 @@ function priceLine(p: any): string {
 					<div class="eyebrow gold small">Visit</div>
 					<a href="#food">The food</a>
 					<a href="#find">Markets</a>
-					<a href="#order">Order</a>
 				</div>
 				<div class="footer-link-col">
 					<div class="eyebrow gold small">More</div>
@@ -491,29 +381,6 @@ function priceLine(p: any): string {
 		</div>
 	</footer>
 
-	<button type="button" class="cart-fab" id="cart-fab" aria-label="View your order">
-		<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-			<circle cx="9" cy="21" r="1"></circle>
-			<circle cx="19" cy="21" r="1"></circle>
-			<path d="M2.5 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21.5 7H6"></path>
-		</svg>
-		<span class="cart-fab-count" id="cart-fab-count">0</span>
-	</button>
-
-	<dialog id="cart-modal" class="location-modal cart-modal">
-		<div class="location-modal-head">
-			<h2 id="cart-modal-title">Your order</h2>
-			<button type="button" class="location-modal-close" id="cart-modal-close" aria-label="Close your order">&times;</button>
-		</div>
-		<ul class="cart-lines" id="cart-modal-lines">
-			<li class="cart-empty" id="cart-modal-empty">Nothing added yet - pick from the food above.</li>
-		</ul>
-		<div class="cart-subtotal">
-			<span class="eyebrow olive small">Subtotal</span>
-			<span class="cart-total" id="cart-modal-total">$0</span>
-		</div>
-		<a href="#order" class="btn btn-rust btn-block location-modal-cta" id="cart-modal-checkout">Go to checkout</a>
-	</dialog>
 </Layout>
 
 <style>
@@ -599,15 +466,6 @@ function priceLine(p: any): string {
 	.btn-outline-cream:hover {
 		border-color: var(--cream);
 		background: rgba(237, 226, 211, 0.1);
-	}
-	.btn-cream-small {
-		padding: 11px 16px;
-		background: var(--cream);
-		color: var(--espresso);
-		font-size: 13.5px;
-	}
-	.btn-cream-small:hover {
-		background: var(--gold);
 	}
 	.btn-gold {
 		flex: 0 0 auto;
@@ -725,14 +583,14 @@ function priceLine(p: any): string {
 		flex-direction: column;
 		gap: 14px;
 	}
-	.preorder-link {
+	.food-link {
 		font-size: 14px;
 		font-weight: 600;
 		color: var(--rust);
 		border-bottom: 1px solid rgba(164, 83, 48, 0.4);
 		white-space: nowrap;
 	}
-	.preorder-link:hover {
+	.food-link:hover {
 		color: var(--espresso);
 	}
 	.food-grid {
@@ -1066,193 +924,6 @@ function priceLine(p: any): string {
 		}
 	}
 
-	/* Order */
-	.order-section {
-		padding: 92px 32px;
-		display: grid;
-		grid-template-columns: 1.05fr 1fr;
-		gap: 56px;
-		align-items: start;
-	}
-	.order-copy {
-		display: flex;
-		flex-direction: column;
-		gap: 16px;
-	}
-	.pickup-note {
-		margin-top: 4px;
-		padding: 16px 20px;
-		background: rgba(164, 83, 48, 0.08);
-		border-left: 2px solid var(--rust);
-		display: flex;
-		flex-direction: column;
-		gap: 6px;
-	}
-	.pickup-note p {
-		font-size: 14.5px;
-		line-height: 1.6;
-		color: var(--espresso);
-	}
-	.how-it-works {
-		margin-top: 12px;
-		padding: 22px 24px;
-		background: rgba(94, 94, 48, 0.1);
-		border-left: 2px solid var(--olive);
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-	}
-	.how-it-works p {
-		font-size: 14.5px;
-		line-height: 1.6;
-		color: var(--espresso);
-	}
-	.good-to-know {
-		margin-top: 10px;
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
-	.good-to-know p {
-		font-size: 14.5px;
-		line-height: 1.65;
-	}
-	.order-form {
-		background: var(--white);
-		padding: 32px;
-		display: flex;
-		flex-direction: column;
-		gap: 22px;
-	}
-	.cart-block {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
-	}
-	.cart-lines {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-	.cart-empty {
-		padding: 16px 0;
-		font-size: 14.5px;
-		line-height: 1.6;
-		color: var(--olive);
-		border-bottom: 1px solid rgba(65, 46, 21, 0.12);
-	}
-	:global(.cart-line) {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 14px;
-		padding: 11px 0;
-		border-bottom: 1px solid rgba(65, 46, 21, 0.12);
-	}
-	:global(.cart-line-left) {
-		display: flex;
-		align-items: baseline;
-		gap: 9px;
-	}
-	:global(.cart-line-remove) {
-		border: 0;
-		background: none;
-		padding: 0;
-		width: auto;
-		font-size: 16px;
-		line-height: 1;
-		color: var(--rust);
-		cursor: pointer;
-	}
-	:global(.cart-line-remove:hover) {
-		color: var(--espresso);
-	}
-	:global(.cart-line-name) {
-		font-size: 15px;
-		font-weight: 500;
-	}
-	:global(.cart-line-amount) {
-		font-size: 15px;
-		font-weight: 600;
-		color: var(--espresso);
-	}
-	.cart-subtotal {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 14px;
-		padding-top: 6px;
-	}
-	.cart-total {
-		font-size: 22px;
-		font-weight: 600;
-		color: var(--espresso);
-	}
-	.pickup-select {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-	}
-	.pickup-options {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-	}
-	.pickup-option {
-		position: relative;
-		flex: 1;
-		min-width: 160px;
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		padding: 12px 14px;
-		border: 1px solid rgba(65, 46, 21, 0.25);
-		cursor: pointer;
-		transition: background 0.15s ease, border-color 0.15s ease;
-	}
-	.pickup-option input[type='radio'] {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		opacity: 0;
-		pointer-events: none;
-	}
-	.pickup-option:focus-within {
-		outline: 2px solid var(--gold);
-		outline-offset: 2px;
-	}
-	.pickup-option:has(input:checked) {
-		border-color: var(--rust);
-		background: rgba(164, 83, 48, 0.08);
-	}
-	.pickup-option-name {
-		font-size: 14.5px;
-		font-weight: 600;
-		color: var(--espresso);
-	}
-	.pickup-option:has(input:checked) .pickup-option-name {
-		color: var(--rust);
-	}
-	.pickup-option-date {
-		font-size: 13px;
-		color: var(--olive);
-	}
-	.pickup-option.disabled {
-		opacity: 0.55;
-		cursor: not-allowed;
-	}
-	.pickup-restriction-note {
-		margin: 0;
-		font-size: 13px;
-		color: var(--rust);
-	}
-	.form-row-2 {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 12px;
-	}
-	.order-form input,
-	.order-form textarea,
 	.catering-form input,
 	.catering-form textarea {
 		padding: 13px 14px;
@@ -1265,15 +936,8 @@ function priceLine(p: any): string {
 	.catering-form textarea {
 		background: var(--white);
 	}
-	.order-form textarea,
 	.catering-form textarea {
 		resize: vertical;
-	}
-	@media (max-width: 1000px) {
-		.order-section {
-			grid-template-columns: 1fr;
-			gap: 40px;
-		}
 	}
 	@media (max-width: 660px) {
 		.form-row-2 {
@@ -1662,9 +1326,6 @@ function priceLine(p: any): string {
 		.food-section {
 			padding: 64px 20px 32px;
 		}
-		.order-section {
-			padding: 56px 20px;
-		}
 		.story-wrap {
 			padding: 0 20px 0px 20px;
 		}
@@ -1674,7 +1335,6 @@ function priceLine(p: any): string {
 		.faq-section {
 			padding: 56px 20px;
 		}
-		.order-form,
 		.catering-form {
 			padding: 24px;
 		}
@@ -1700,53 +1360,6 @@ function priceLine(p: any): string {
 		}
 		.footer-bottom-text {
 			padding: 16px 20px;
-		}
-	}
-
-	/* Floating cart (mobile only) */
-	.cart-fab {
-		display: none;
-		position: fixed;
-		right: 20px;
-		bottom: 20px;
-		z-index: 60;
-		width: 56px;
-		height: 56px;
-		border-radius: 50%;
-		border: 0;
-		padding: 0;
-		background: var(--rust);
-		color: var(--cream);
-		align-items: center;
-		justify-content: center;
-		cursor: pointer;
-		box-shadow: 0 8px 20px rgba(65, 46, 21, 0.35);
-	}
-	.cart-fab:hover {
-		background: var(--espresso);
-	}
-	.cart-fab-count {
-		position: absolute;
-		top: -4px;
-		right: -4px;
-		min-width: 20px;
-		height: 20px;
-		padding: 0 5px;
-		border-radius: 10px;
-		background: var(--gold);
-		color: var(--espresso);
-		font-size: 11px;
-		font-weight: 700;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-	.cart-modal {
-		width: min(420px, calc(100% - 32px));
-	}
-	@media (max-width: 1000px) {
-		.cart-fab.visible {
-			display: flex;
 		}
 	}
 
@@ -1819,144 +1432,8 @@ function priceLine(p: any): string {
 		if (event.target === locationModal) locationModal.close();
 	});
 
-	// --- Floating cart (mobile) ---
-	const cartFab = document.getElementById('cart-fab');
-	const cartModal = document.getElementById('cart-modal') as HTMLDialogElement | null;
-	const cartModalClose = document.getElementById('cart-modal-close');
-	const cartModalCheckout = document.getElementById('cart-modal-checkout');
-
-	cartFab?.addEventListener('click', () => cartModal?.showModal());
-	cartModalClose?.addEventListener('click', () => cartModal?.close());
-	cartModal?.addEventListener('click', (event) => {
-		if (event.target === cartModal) cartModal.close();
-	});
-	cartModalCheckout?.addEventListener('click', () => cartModal?.close());
-
-	// --- Cart (client-side only; product data sourced live from Wix Stores at render time) ---
-	type CartLine = { sku: string; name: string; price: number; qty: number };
-	const CART_KEY = 'sharav-cart';
-
-	function loadCart(): CartLine[] {
-		try {
-			return JSON.parse(localStorage.getItem(CART_KEY) ?? '[]');
-		} catch {
-			return [];
-		}
-	}
-	function saveCart(cart: CartLine[]) {
-		localStorage.setItem(CART_KEY, JSON.stringify(cart));
-	}
-	function renderCartInto(linesId: string, emptyId: string, totalId: string, cart: CartLine[]) {
-		const linesEl = document.getElementById(linesId);
-		const emptyEl = document.getElementById(emptyId);
-		const totalEl = document.getElementById(totalId);
-		if (!linesEl || !totalEl) return 0;
-
-		linesEl.querySelectorAll('[data-cart-line]').forEach((el) => el.remove());
-		let total = 0;
-		for (const line of cart) {
-			total += line.price * line.qty;
-			const li = document.createElement('li');
-			li.className = 'cart-line';
-			li.setAttribute('data-cart-line', line.sku);
-			const label = line.qty > 1 ? `${line.name} × ${line.qty}` : line.name;
-			li.innerHTML = `<span class="cart-line-left"><button type="button" class="cart-line-remove" data-remove="${line.sku}">&times;</button><span class="cart-line-name">${label}</span></span><span class="cart-line-amount">$${(line.price * line.qty).toFixed(0)}</span>`;
-			linesEl.appendChild(li);
-		}
-		if (emptyEl) emptyEl.style.display = cart.length ? 'none' : '';
-		totalEl.textContent = `$${total.toFixed(0)}`;
-
-		linesEl.querySelectorAll('[data-remove]').forEach((btn) => {
-			btn.addEventListener('click', () => {
-				const sku = (btn as HTMLElement).getAttribute('data-remove');
-				const cart2 = loadCart();
-				const idx = cart2.findIndex((l) => l.sku === sku);
-				if (idx !== -1) {
-					cart2[idx].qty -= 1;
-					if (cart2[idx].qty <= 0) cart2.splice(idx, 1);
-				}
-				saveCart(cart2);
-				renderCart();
-			});
-		});
-		return total;
-	}
-
-	// SKUs that can only be picked up at the Sunday market (see mondayAvailable in
-	// src/data/menu/types.ts). Read from the DOM so it stays in sync with the menu.
-	const MONDAY_RESTRICTED_SKUS: Set<string> = new Set(
-		Array.from(document.querySelectorAll<HTMLElement>('[data-sku][data-monday-available="false"]'))
-			.map((el) => el.dataset.sku!)
-			.filter(Boolean),
-	);
-
-	function cartHasMondayRestricted(cart: CartLine[]): boolean {
-		return cart.some((l) => MONDAY_RESTRICTED_SKUS.has(l.sku));
-	}
-
-	function updateMondayAvailability(cart: CartLine[]) {
-		const mondayInput = document.querySelector<HTMLInputElement>('input[name="pickup"][data-pickup-day="monday"]');
-		const mondayLabel = document.querySelector<HTMLElement>('.pickup-option[data-pickup-day="monday"]');
-		const note = document.getElementById('pickup-monday-note');
-		const restricted = cartHasMondayRestricted(cart);
-		if (mondayInput) {
-			mondayInput.disabled = restricted;
-			if (restricted && mondayInput.checked) mondayInput.checked = false;
-		}
-		if (mondayLabel) mondayLabel.classList.toggle('disabled', restricted);
-		if (note) note.hidden = !restricted;
-	}
-
-	function renderCart() {
-		const cart = loadCart();
-		const countEl = document.getElementById('cart-count');
-		const fab = document.getElementById('cart-fab');
-		const fabCount = document.getElementById('cart-fab-count');
-		const count = cart.reduce((sum, l) => sum + l.qty, 0);
-
-		renderCartInto('cart-lines', 'cart-empty', 'cart-total', cart);
-		renderCartInto('cart-modal-lines', 'cart-modal-empty', 'cart-modal-total', cart);
-
-		if (countEl) countEl.textContent = String(count);
-		if (fabCount) fabCount.textContent = String(count);
-		fab?.classList.toggle('visible', count > 0);
-		updateMondayAvailability(cart);
-	}
-
-	document.addEventListener('click', (e) => {
-		const btn = (e.target as HTMLElement)?.closest('.add-to-order') as HTMLElement | null;
-		if (!btn) return;
-		const card = btn.closest('[data-sku]') as HTMLElement | null;
-		if (!card) return;
-		const sku = card.dataset.sku!;
-		const name = card.dataset.name!;
-		const price = Number(card.dataset.price ?? '0');
-		const cart = loadCart();
-		const existing = cart.find((l) => l.sku === sku);
-		if (existing) existing.qty += 1;
-		else cart.push({ sku, name, price, qty: 1 });
-		saveCart(cart);
-		renderCart();
-	});
-
-	renderCart();
-
-	function normalizePhone(raw: string): string {
-		const digits = raw.replace(/[\s()\-.]/g, '');
-		// Square requires E.164 (a leading "+" and country code) — assume US/Canada for a
-		// bare 10-digit number, since this is a Maryland-based business.
-		if (digits.startsWith('+')) return digits;
-		if (/^\d{10}$/.test(digits)) return `+1${digits}`;
-		if (/^1\d{10}$/.test(digits)) return `+${digits}`;
-		return digits;
-	}
-
 	function isValidEmail(value: string): boolean {
 		return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-	}
-
-	function isValidPhone(digits: string): boolean {
-		return /^\+?\d{10,15}$/.test(digits);
 	}
 
 	function showFormError(statusEl: HTMLElement | null, form: HTMLFormElement, message: string, fieldName?: string) {
@@ -1984,74 +1461,6 @@ function priceLine(p: any): string {
 		if (!res.ok) throw new Error(data?.error || 'Something went wrong - please try again.');
 		return data;
 	}
-
-	// --- Pre-order form ---
-	const preorderForm = document.getElementById('preorder-form') as HTMLFormElement | null;
-	const preorderStatus = document.getElementById('preorder-status');
-
-	// Returning from a completed Square checkout redirect (see checkout_options.redirect_url
-	// in /api/preorder.ts) - the cart was already cleared before we left for Square.
-	if (new URLSearchParams(window.location.search).get('order') === 'success') {
-		if (preorderStatus) {
-			preorderStatus.textContent = "Payment received - we'll see you at pickup!";
-			preorderStatus.className = 'form-status';
-		}
-		history.replaceState(null, '', window.location.pathname + window.location.hash);
-	}
-
-	preorderForm?.addEventListener('submit', async (e) => {
-		e.preventDefault();
-		const cart = loadCart();
-		if (!cart.length) {
-			showFormError(preorderStatus, preorderForm, 'Add at least one dish to your order first.');
-			return;
-		}
-		const fd = new FormData(preorderForm);
-		const fullName = String(fd.get('full_name') ?? '').trim();
-		const email = String(fd.get('email') ?? '').trim();
-		const phone = normalizePhone(String(fd.get('phone') ?? ''));
-
-		if (!fullName) {
-			showFormError(preorderStatus, preorderForm, 'Please enter your name.', 'full_name');
-			return;
-		}
-		if (!isValidPhone(phone)) {
-			showFormError(preorderStatus, preorderForm, 'Please enter a valid phone number.', 'phone');
-			return;
-		}
-		if (!isValidEmail(email)) {
-			showFormError(preorderStatus, preorderForm, 'Please enter a valid email address.', 'email');
-			return;
-		}
-		const pickup = String(fd.get('pickup') ?? '').trim();
-		if (!pickup) {
-			showFormError(preorderStatus, preorderForm, 'Please choose a pickup option.');
-			return;
-		}
-		if (pickup.startsWith('North Bethesda pickup') && cartHasMondayRestricted(cart)) {
-			showFormError(preorderStatus, preorderForm, 'Pita is only available for Sunday market pickup. Choose Sunday, or remove it from your cart.');
-			return;
-		}
-
-		if (preorderStatus) {
-			preorderStatus.textContent = 'Starting checkout…';
-			preorderStatus.className = 'form-status';
-		}
-		try {
-			const { url } = await postJSON('/api/preorder', {
-				full_name: fullName,
-				phone,
-				email,
-				pickup,
-				notes: fd.get('notes'),
-				cart,
-			});
-			saveCart([]);
-			window.location.href = url;
-		} catch (err) {
-			showFormError(preorderStatus, preorderForm, err instanceof Error ? err.message : 'Something went wrong - please try again or call us.');
-		}
-	});
 
 	// --- Catering form ---
 	const cateringForm = document.getElementById('catering-form') as HTMLFormElement | null;
