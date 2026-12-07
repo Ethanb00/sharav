@@ -139,8 +139,10 @@ function priceLine(item: (typeof MENU_ITEMS)[number]): string {
 
 				<article class="dish-stack">
 					{darkDishes.map((meta) => {
+						const img = imgSrc(meta.image, 500, 400);
 						return (
 							<div class={`dish-dark dish-dark-${meta.dark}`}>
+								{img && <img src={img} alt={meta.name} class="dish-dark-img" />}
 								<div class="dish-dark-head">
 									<h3>{meta.name}</h3>
 									<div class="dish-dark-price">{priceLine(meta)}</div>
@@ -672,6 +674,14 @@ function priceLine(item: (typeof MENU_ITEMS)[number]): string {
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
+	}
+	.dish-dark-img {
+		width: calc(100% + 52px);
+		max-width: none;
+		height: 325px;
+		flex-shrink: 0;
+		margin: -26px -26px 6px;
+		object-fit: cover;
 	}
 	.dish-dark-espresso {
 		background: var(--espresso);
