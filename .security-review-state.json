@@ -109,118 +109,118 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-2pvr-wf23-7pc7": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-376h-93r7-7g6f": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-4g3v-8h47-v7g6": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-7pw4-f3q4-r2p2": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-8hv8-536x-4wqp": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-98hj-9722-w3j8": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-f48w-9m4c-m7f5": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-j687-52p2-xcff": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-jrpj-wcv7-9fh9": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-mh32-jxcr-mh9f": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-r3h5-4585-7x3w": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "astro@GHSA-xr5h-phrj-8vxv": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "brace-expansion@GHSA-6j4f-fj2g-mc7p": {
    "fixAvailable": true,
@@ -241,6 +241,26 @@
    "fixAvailable": true,
    "lastReviewedAt": "2026-11-16",
    "verdict": "CHANGED. npm now reports fixAvailable: true (was a stale major-bump target to @wix/cli@1.0.1). Investigated this run: a real fix exists -- @wix/cli>=1.2.10 bundles a patched node-gyp@^11.5.0 that drops the entire vulnerable tar/make-fetch-happen/cacache/http-proxy-agent/@tootallnate-once chain outright, and 1.2.13 (latest) satisfies this project's existing devDependency range (^1.1.92) with no major-version bump needed. Tested on a throwaway branch: `npm install @wix/cli@1.2.13 --ignore-scripts` installed cleanly and did remove the vulnerable tar/@tootallnate/once/http-proxy-agent/ip-address chain from the tree, but `npx wix build` then failed outright: @wix/cli>=1.2.10 hard-requires Node >=24.22.1 and refuses to run at all on this environment's Node v22.23.4 (\"Node version 22.23.4 detected, minimum supported version is 24.22.1\"). Confirmed via `npm view @wix/cli@<version> engines.node` across 1.2.0-1.2.13 that every release carrying the patched node-gyp (>=1.2.10) also carries this same engines.node>=24.22.1 floor -- there is no intermediate version with both the fix and Node-22 compatibility. Reverted the branch; no PR opened, no changes left applied anywhere. Pure CLI/build tooling, never shipped to or executed on the production server, so real-world exploitability was already zero -- this is a devtooling hygiene item, not a live-site risk. Blocked until this build environment (or Wix's actual build pipeline, which may differ) runs Node >=24.22.1, or @wix/cli ships a patched node-gyp on a release that still supports Node 22."
+  },
+  "css-select@transitive": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "NEW. astro@5.18.2 depends on svgo@^4.0.0 (hoisted to node_modules/svgo), which depends on css-select@^6.0.0 -> css-what@^7.0.0 -- both still inside these advisories' vulnerable ranges (css-what <8.1.0, css-select 2.1.0-6.0.0). svgo here is devtooling invoked only during `wix build`/`astro build` to optimize this project's own static SVG assets -- never fed attacker-controlled or user-submitted SVG/CSS at runtime (no CMS/upload path in this app), so real exploitability is already effectively nil. Tested bumping svgo to its latest release (4.1.0, still within astro's ^4.0.0 range) on a throwaway branch: does NOT fix this -- 4.1.0 still pins css-select@^6.0.0/css-what@^7.0.0, and no svgo release yet depends on the patched css-select@7.0.0/css-what@8.1.0 (confirmed via `npm view svgo@4.1.0 dependencies` -- 4.1.0 is svgo's latest). Forcing css-what/css-select past those majors via npm overrides would violate svgo's own declared range and risks breaking its selector parsing with no upstream compat testing. Reverted the branch; no PR opened. Blocked until svgo ships a release on css-select>=7.0.0/css-what>=8.1.0."
+  },
+  "css-what@GHSA-2xp8-p559-r942": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "NEW. astro@5.18.2 depends on svgo@^4.0.0 (hoisted to node_modules/svgo), which depends on css-select@^6.0.0 -> css-what@^7.0.0 -- both still inside these advisories' vulnerable ranges (css-what <8.1.0, css-select 2.1.0-6.0.0). svgo here is devtooling invoked only during `wix build`/`astro build` to optimize this project's own static SVG assets -- never fed attacker-controlled or user-submitted SVG/CSS at runtime (no CMS/upload path in this app), so real exploitability is already effectively nil. Tested bumping svgo to its latest release (4.1.0, still within astro's ^4.0.0 range) on a throwaway branch: does NOT fix this -- 4.1.0 still pins css-select@^6.0.0/css-what@^7.0.0, and no svgo release yet depends on the patched css-select@7.0.0/css-what@8.1.0 (confirmed via `npm view svgo@4.1.0 dependencies` -- 4.1.0 is svgo's latest). Forcing css-what/css-select past those majors via npm overrides would violate svgo's own declared range and risks breaking its selector parsing with no upstream compat testing. Reverted the branch; no PR opened. Blocked until svgo ships a release on css-select>=7.0.0/css-what>=8.1.0."
+  },
+  "css-what@GHSA-4x64-245j-54h4": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "NEW. astro@5.18.2 depends on svgo@^4.0.0 (hoisted to node_modules/svgo), which depends on css-select@^6.0.0 -> css-what@^7.0.0 -- both still inside these advisories' vulnerable ranges (css-what <8.1.0, css-select 2.1.0-6.0.0). svgo here is devtooling invoked only during `wix build`/`astro build` to optimize this project's own static SVG assets -- never fed attacker-controlled or user-submitted SVG/CSS at runtime (no CMS/upload path in this app), so real exploitability is already effectively nil. Tested bumping svgo to its latest release (4.1.0, still within astro's ^4.0.0 range) on a throwaway branch: does NOT fix this -- 4.1.0 still pins css-select@^6.0.0/css-what@^7.0.0, and no svgo release yet depends on the patched css-select@7.0.0/css-what@8.1.0 (confirmed via `npm view svgo@4.1.0 dependencies` -- 4.1.0 is svgo's latest). Forcing css-what/css-select past those majors via npm overrides would violate svgo's own declared range and risks breaking its selector parsing with no upstream compat testing. Reverted the branch; no PR opened. Blocked until svgo ships a release on css-select>=7.0.0/css-what>=8.1.0."
+  },
+  "css-what@GHSA-9j36-46c5-8qff": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "NEW. astro@5.18.2 depends on svgo@^4.0.0 (hoisted to node_modules/svgo), which depends on css-select@^6.0.0 -> css-what@^7.0.0 -- both still inside these advisories' vulnerable ranges (css-what <8.1.0, css-select 2.1.0-6.0.0). svgo here is devtooling invoked only during `wix build`/`astro build` to optimize this project's own static SVG assets -- never fed attacker-controlled or user-submitted SVG/CSS at runtime (no CMS/upload path in this app), so real exploitability is already effectively nil. Tested bumping svgo to its latest release (4.1.0, still within astro's ^4.0.0 range) on a throwaway branch: does NOT fix this -- 4.1.0 still pins css-select@^6.0.0/css-what@^7.0.0, and no svgo release yet depends on the patched css-select@7.0.0/css-what@8.1.0 (confirmed via `npm view svgo@4.1.0 dependencies` -- 4.1.0 is svgo's latest). Forcing css-what/css-select past those majors via npm overrides would violate svgo's own declared range and risks breaking its selector parsing with no upstream compat testing. Reverted the branch; no PR opened. Blocked until svgo ships a release on css-select>=7.0.0/css-what>=8.1.0."
   },
   "devalue@GHSA-4q55-j62x-fr9h": {
    "fixAvailable": true,
@@ -281,10 +301,10 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "fast-uri@GHSA-333x-w4r6-6crp": {
    "fixAvailable": true,
@@ -398,28 +418,28 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "sharp@GHSA-rgj7-g3m4-5g8c": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "sharp@GHSA-wq5f-xc86-pv6w": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "smol-toml@GHSA-r4xh-jqrq-34v2": {
    "fixAvailable": true,
@@ -446,10 +466,20 @@
    "lastReviewedAt": "2026-11-16",
    "verdict": "CHANGED. npm now reports fixAvailable: true (was a stale major-bump target to @wix/cli@1.0.1). Investigated this run: a real fix exists -- @wix/cli>=1.2.10 bundles a patched node-gyp@^11.5.0 that drops the entire vulnerable tar/make-fetch-happen/cacache/http-proxy-agent/@tootallnate-once chain outright, and 1.2.13 (latest) satisfies this project's existing devDependency range (^1.1.92) with no major-version bump needed. Tested on a throwaway branch: `npm install @wix/cli@1.2.13 --ignore-scripts` installed cleanly and did remove the vulnerable tar/@tootallnate/once/http-proxy-agent/ip-address chain from the tree, but `npx wix build` then failed outright: @wix/cli>=1.2.10 hard-requires Node >=24.22.1 and refuses to run at all on this environment's Node v22.23.4 (\"Node version 22.23.4 detected, minimum supported version is 24.22.1\"). Confirmed via `npm view @wix/cli@<version> engines.node` across 1.2.0-1.2.13 that every release carrying the patched node-gyp (>=1.2.10) also carries this same engines.node>=24.22.1 floor -- there is no intermediate version with both the fix and Node-22 compatibility. Reverted the branch; no PR opened, no changes left applied anywhere. Pure CLI/build tooling, never shipped to or executed on the production server, so real-world exploitability was already zero -- this is a devtooling hygiene item, not a live-site risk. Blocked until this build environment (or Wix's actual build pipeline, which may differ) runs Node >=24.22.1, or @wix/cli ships a patched node-gyp on a release that still supports Node 22."
   },
+  "tar@GHSA-343g-5v7x-x325": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "NEW. Same node-gyp -> @wix/cli devDependency chain as this project's other tar@GHSA-* findings (tar is consumed only by node-gyp, itself used only by @wix/cli for local `wix build`/`wix login`/`wix env pull` -- never shipped to or executed by the live Cloudflare Worker). npm's fixAvailable path requires bumping @wix/cli to >=1.2.10 (latest checked: 1.2.24), and every such release hard-requires Node >=24.22.1 (confirmed via `npm view @wix/cli@1.2.24 engines.node`), while this environment runs Node v22.23.5 -- `npm audit fix` itself emits EBADENGINE for this path. No live-site risk regardless of severity label (pure build tooling; these are DoS/path-traversal advisories requiring a malicious tarball during an npm-install/node-gyp step, not reachable by site visitors). Blocked until this build environment (or Wix's build pipeline) runs Node >=24.22.1, or @wix/cli ships a patched node-gyp on a release that still supports Node 22."
+  },
   "tar@GHSA-34x7-hfp2-rc4v": {
    "fixAvailable": true,
    "lastReviewedAt": "2026-11-16",
    "verdict": "CHANGED. npm now reports fixAvailable: true (was a stale major-bump target to @wix/cli@1.0.1). Investigated this run: a real fix exists -- @wix/cli>=1.2.10 bundles a patched node-gyp@^11.5.0 that drops the entire vulnerable tar/make-fetch-happen/cacache/http-proxy-agent/@tootallnate-once chain outright, and 1.2.13 (latest) satisfies this project's existing devDependency range (^1.1.92) with no major-version bump needed. Tested on a throwaway branch: `npm install @wix/cli@1.2.13 --ignore-scripts` installed cleanly and did remove the vulnerable tar/@tootallnate/once/http-proxy-agent/ip-address chain from the tree, but `npx wix build` then failed outright: @wix/cli>=1.2.10 hard-requires Node >=24.22.1 and refuses to run at all on this environment's Node v22.23.4 (\"Node version 22.23.4 detected, minimum supported version is 24.22.1\"). Confirmed via `npm view @wix/cli@<version> engines.node` across 1.2.0-1.2.13 that every release carrying the patched node-gyp (>=1.2.10) also carries this same engines.node>=24.22.1 floor -- there is no intermediate version with both the fix and Node-22 compatibility. Reverted the branch; no PR opened, no changes left applied anywhere. Pure CLI/build tooling, never shipped to or executed on the production server, so real-world exploitability was already zero -- this is a devtooling hygiene item, not a live-site risk. Blocked until this build environment (or Wix's actual build pipeline, which may differ) runs Node >=24.22.1, or @wix/cli ships a patched node-gyp on a release that still supports Node 22."
+  },
+  "tar@GHSA-5qxq-cgm8-6j7r": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "NEW. Same node-gyp -> @wix/cli devDependency chain as this project's other tar@GHSA-* findings (tar is consumed only by node-gyp, itself used only by @wix/cli for local `wix build`/`wix login`/`wix env pull` -- never shipped to or executed by the live Cloudflare Worker). npm's fixAvailable path requires bumping @wix/cli to >=1.2.10 (latest checked: 1.2.24), and every such release hard-requires Node >=24.22.1 (confirmed via `npm view @wix/cli@1.2.24 engines.node`), while this environment runs Node v22.23.5 -- `npm audit fix` itself emits EBADENGINE for this path. No live-site risk regardless of severity label (pure build tooling; these are DoS/path-traversal advisories requiring a malicious tarball during an npm-install/node-gyp step, not reachable by site visitors). Blocked until this build environment (or Wix's build pipeline) runs Node >=24.22.1, or @wix/cli ships a patched node-gyp on a release that still supports Node 22."
   },
   "tar@GHSA-7c32-79xj-j3jp": {
    "fixAvailable": true,
@@ -936,19 +966,19 @@
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   },
   "zod@GHSA-mrhx-c7xc-m3w5": {
    "fixAvailable": {
     "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.1"
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-14",
+   "verdict": "CHANGED: npm's suggested target version ticked up (7.4.14 -> 7.5.1); underlying blocker unchanged. Re-verified this run: @wix/astro and @wix/astro-wix-hosting-adapter still peer-pin astro to \"^5.0.0\" (node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and astro:assets/<Image> remain unused anywhere in src/ (grep -rn confirmed). The open branch/PR `security/astro-7-wix-3-upgrade` (pins astro \"^7.3.5\", @wix/astro \"^3.0.0\", @wix/astro-pages \"^3.0.0\", @wix/astro-wix-hosting-adapter \"^3.0.0\") already covers this run's target versions via its caret ranges (7.5.1 satisfies ^7.3.5) -- no change needed to that branch/PR."
   }
  }
 }
