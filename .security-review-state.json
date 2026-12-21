@@ -21,12 +21,12 @@
   },
   "@wix/astro-pages@transitive": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "@wix/astro-pages",
-    "version": "3.0.1"
+    "version": "3.1.0",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-10-02",
-   "verdict": "No own advisory; inherits from astro. The astro 5.x/peer-dep blocker is resolved -- @wix/astro-pages@3.0.0 (peer-pins astro ^7.2.0) applied via open PR #14 (uses a ^3.0.0 caret range, so merging it will pull in 3.0.1 automatically)."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "@wix/astro-wix-hosting-adapter@transitive": {
    "fixAvailable": {
@@ -39,26 +39,17 @@
   },
   "@wix/astro@transitive": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "@wix/astro",
-    "version": "3.1.4"
+    "version": "3.2.0",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (3.1.2 -> 3.1.4) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "@wix/cli@transitive": {
    "fixAvailable": true,
    "lastReviewedAt": "2026-11-16",
    "verdict": "CHANGED. npm now reports fixAvailable: true (was a stale major-bump target to @wix/cli@1.0.1). Investigated this run: a real fix exists -- @wix/cli>=1.2.10 bundles a patched node-gyp@^11.5.0 that drops the entire vulnerable tar/make-fetch-happen/cacache/http-proxy-agent/@tootallnate-once chain outright, and 1.2.13 (latest) satisfies this project's existing devDependency range (^1.1.92) with no major-version bump needed. Tested on a throwaway branch: `npm install @wix/cli@1.2.13 --ignore-scripts` installed cleanly and did remove the vulnerable tar/@tootallnate/once/http-proxy-agent/ip-address chain from the tree, but `npx wix build` then failed outright: @wix/cli>=1.2.10 hard-requires Node >=24.22.1 and refuses to run at all on this environment's Node v22.23.4 (\"Node version 22.23.4 detected, minimum supported version is 24.22.1\"). Confirmed via `npm view @wix/cli@<version> engines.node` across 1.2.0-1.2.13 that every release carrying the patched node-gyp (>=1.2.10) also carries this same engines.node>=24.22.1 floor -- there is no intermediate version with both the fix and Node-22 compatibility. Reverted the branch; no PR opened, no changes left applied anywhere. Pure CLI/build tooling, never shipped to or executed on the production server, so real-world exploitability was already zero -- this is a devtooling hygiene item, not a live-site risk. Blocked until this build environment (or Wix's actual build pipeline, which may differ) runs Node >=24.22.1, or @wix/cli ships a patched node-gyp on a release that still supports Node 22."
-  },
-  "@wix/dashboard@transitive": {
-   "fixAvailable": {
-    "isSemVerMajor": true,
-    "name": "@wix/dashboard",
-    "version": "1.3.22"
-   },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "NEW. Direct dependency (package.json pins ^1.3.43) but confirmed via grep that @wix/dashboard is never actually imported anywhere in src/, astro.config.mjs, or wix.config.json -- the only textual matches are English-language comments mentioning 'the Wix dashboard', not the package. Its vulnerable code (via @wix/feedback-loop-structure's zod ^3.23.8) is therefore never bundled into or executed by the live Cloudflare Worker. Not reachable regardless of severity label. npm's fixAvailable (downgrade to 1.3.22) is not a real fix: it would violate this project's own declared ^1.3.43 range, and the current latest release (1.3.48) still depends on @wix/feedback-loop-structure@^1.34.0, whose latest (1.34.0) still pins zod@^3.23.8 -- nowhere near the zod 4.6.6 patch. Blocked upstream until @wix/feedback-loop-structure itself migrates off the vulnerable zod range."
   },
   "@wix/essentials@transitive": {
    "fixAvailable": {
@@ -70,13 +61,9 @@
    "verdict": "NEW. No own advisory; inherits from i18next (GHSA-6jcc-5g8w-32mx). Direct dependency (package.json pins ^1.0.6, installed 1.0.14) but not imported anywhere in src/ directly -- reached only transitively through @wix/forms, which the app does call on live form-submission endpoints. Same reachability analysis and same blocker as the i18next finding above: the only npm-suggested path is a major downgrade to @wix/essentials@0.1.25 (20+ releases behind the current 1.0.14), which predates the i18next dependency entirely -- that's not a real fix, it's dropping a feature. Even @wix/essentials@latest (1.0.15) still pins i18next@^25.6.3, a caret range that can never resolve to the patched 26.3.4 (crosses a major version boundary). Blocked until Wix ships an @wix/essentials/@wix/forms release that bumps its pinned i18next dependency to >=26.3.4."
   },
   "@wix/feedback-loop-structure@transitive": {
-   "fixAvailable": {
-    "isSemVerMajor": true,
-    "name": "@wix/dashboard",
-    "version": "1.3.22"
-   },
-   "lastReviewedAt": "2026-10-26",
-   "verdict": "NEW. No own advisory; inherits from zod (GHSA-mrhx-c7xc-m3w5). Same chain and same verdict as @wix/dashboard above -- @wix/dashboard (the only consumer) is never imported in this app's src/, so this never executes. Blocked upstream the same way."
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: fixAvailable went from a major-downgrade pointer at @wix/dashboard (stale) to `true` -- a real, non-major fix now exists. The only consumer is @wix/dashboard@1.3.47 (confirmed via `npm ls @wix/feedback-loop-structure`), which depends on \"@wix/feedback-loop-structure\": \"^1.34.0\"; that range already allows 1.35.0, which bumps its own zod dependency to ^4.6.7 (patched; vulnerable range is <4.6.6). Tested in isolation on a throwaway branch: `npm install @wix/feedback-loop-structure@1.35.0 --ignore-scripts` installed cleanly with no side effects on @wix/cli or any other package, and resolved the old @wix/dashboard@transitive finding too (it no longer appears in npm audit at all -- removed from this file). Could NOT confirm a clean `npx wix build`/`npm run build` this run: `wix_refresh_token` is not set in this environment (`[ -n \"$wix_refresh_token\" ]` returned not set, and `npx wix build` fails immediately with \"Missing environment variable WIX_CLIENT_ID\" before reaching any code this change touches). Per this review's own build-gate rule, no PR was opened and the branch was discarded rather than left applied-but-unverified. Also moot in practice: @wix/dashboard is never imported anywhere in src/, astro.config.mjs, or wix.config.json (grep confirms), so this was never reachable on the live site either way. Next run: once wix_refresh_token is available, apply `npm install @wix/feedback-loop-structure@1.35.0 --ignore-scripts`, confirm `npx wix build` succeeds, and open a PR."
   },
   "@wix/form-public@transitive": {
    "fixAvailable": {
@@ -107,120 +94,120 @@
   },
   "astro@GHSA-26w7-cxv4-gfx2": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED (fix target ticked up to astro 7.5.2, was 7.4.14). Critical-labeled \"Remote code execution through AVIF image optimization\", but confirmed not reachable here: re-ran `grep -rn \"astro:assets\\|<Image\" src/` this run -- still zero matches, the app never uses Astro's image-optimization pipeline, only plain <img> tags against Wix Media CDN / public/ files. @astrojs/cloudflare's default imageService stays \"compile\" (no override in astro.config.mjs), which never invokes sharp/astro's image endpoint at Cloudflare Workers runtime -- sharp only runs locally during `wix build`. Not exploitable on the live site regardless of version. Same astro-major-bump blocker as the rest of this chain; no PR this run (wix_refresh_token unset, can't verify a build)."
   },
   "astro@GHSA-2pvr-wf23-7pc7": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-376h-93r7-7g6f": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-4g3v-8h47-v7g6": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-7pw4-f3q4-r2p2": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-8hv8-536x-4wqp": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-98hj-9722-w3j8": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-f48w-9m4c-m7f5": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-j687-52p2-xcff": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-jrpj-wcv7-9fh9": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-mh32-jxcr-mh9f": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-r3h5-4585-7x3w": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "astro@GHSA-xr5h-phrj-8vxv": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "brace-expansion@GHSA-6j4f-fj2g-mc7p": {
    "fixAvailable": true,
@@ -279,12 +266,12 @@
   },
   "esbuild@GHSA-g7r4-m6w7-qqqr": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "fast-uri@GHSA-333x-w4r6-6crp": {
    "fixAvailable": true,
@@ -396,30 +383,30 @@
   },
   "sharp@GHSA-f88m-g3jw-g9cj": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "sharp@GHSA-rgj7-g3m4-5g8c": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "sharp@GHSA-wq5f-xc86-pv6w": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "smol-toml@GHSA-r4xh-jqrq-34v2": {
    "fixAvailable": true,
@@ -934,21 +921,61 @@
   },
   "zod-to-ts@transitive": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
   },
   "zod@GHSA-mrhx-c7xc-m3w5": {
    "fixAvailable": {
-    "isSemVerMajor": true,
     "name": "astro",
-    "version": "7.4.14"
+    "version": "7.5.2",
+    "isSemVerMajor": true
    },
-   "lastReviewedAt": "2026-12-07",
-   "verdict": "CHANGED: npm's suggested target version ticked up a patch level (7.4.13 -> 7.4.14) from the last review; the underlying blocker is unchanged. Installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 both still peer-pin astro to \"^5.0.0\" (confirmed via node_modules/@wix/astro/package.json and node_modules/@wix/astro-wix-hosting-adapter/package.json), so astro itself cannot be bumped past 5.x in isolation -- it requires the full upgrade bundle (astro 7.x + @wix/astro 3.x + @wix/astro-pages 3.x + @wix/astro-wix-hosting-adapter 3.x, which peer-pin astro \"^7.2.0\"). That bundle is already staged on the open branch/PR `security/astro-7-wix-3-upgrade` (pins \"astro\": \"^7.3.5\", \"@wix/astro\": \"^3.0.0\", \"@wix/astro-pages\": \"^3.0.0\", \"@wix/astro-wix-hosting-adapter\": \"^3.0.0\"), and every one of those caret ranges already resolves to this run's newer target versions (astro 7.4.14, @wix/astro 3.1.4) without any change to that branch. No new action needed."
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "CHANGED: npm's suggested fix target ticked up again this run (astro 7.4.14 -> 7.5.2, and correspondingly @wix/astro 3.1.4 -> 3.2.0, @wix/astro-pages 3.0.1 -> 3.1.0). Underlying blocker is unchanged and re-verified this run: installed @wix/astro@2.67.0 and @wix/astro-wix-hosting-adapter@2.0.0 still peer-pin astro to \"^5.0.0\" (checked node_modules/@wix/astro/package.json, node_modules/@wix/astro-wix-hosting-adapter/package.json), and `npm view @wix/astro@latest / @wix/astro-wix-hosting-adapter@latest / @wix/astro-pages@latest peerDependencies` all still require astro \"^7.2.0\" -- so the only path off astro 5.x is a coordinated major bump of astro + all three @wix/astro* packages together, which is isSemVerMajor:true at every link. No PR for this chain this run: `wix_refresh_token` is unset in this environment (confirmed via `[ -n \"$wix_refresh_token\" ]`), so `npx wix build`/`wix env pull` cannot run here, and a 4-package coordinated major bump is not something to apply without a verified clean build. No new action; re-verify the peer-dep constraint and re-test the coordinated bump once the token is available."
+  },
+  "css-select@transitive": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "NEW. No own advisory; inherits from css-what. Sole consumer is astro's own bundled svgo@4.1.0 (astro@5.18.2 -> svgo@4.1.0 -> css-select@6.0.0), used only to optimize SVG assets at build time -- never imported in src/ and never runs on the Cloudflare Worker at request time. npm's suggested fix (astro 7.5.2, isSemVerMajor) is the same blocked astro-chain bump as the rest of this file. Even unfixed, not reachable: svgo only processes this site's own static SVG assets during `wix build`, never attacker-supplied input."
+  },
+  "css-what@GHSA-4x64-245j-54h4": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "NEW. Same chain as css-select above: bundled inside astro@5.18.2's own svgo@4.1.0 (build-time SVG optimizer), not imported in src/, never executes on the live Cloudflare Worker. Fix is the same blocked astro 7.5.2 major-bump chain. Not reachable: svgo here only ever processes this repo's own checked-in SVG assets at build time, never visitor-supplied input, so the scope-escape/CSS-injection and stack-overflow-DoS advisories have no attacker-controlled path in."
+  },
+  "css-what@GHSA-2xp8-p559-r942": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "NEW. Same chain as css-select above: bundled inside astro@5.18.2's own svgo@4.1.0 (build-time SVG optimizer), not imported in src/, never executes on the live Cloudflare Worker. Fix is the same blocked astro 7.5.2 major-bump chain. Not reachable: svgo here only ever processes this repo's own checked-in SVG assets at build time, never visitor-supplied input, so the scope-escape/CSS-injection and stack-overflow-DoS advisories have no attacker-controlled path in."
+  },
+  "css-what@GHSA-9j36-46c5-8qff": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "NEW. Same chain as css-select above: bundled inside astro@5.18.2's own svgo@4.1.0 (build-time SVG optimizer), not imported in src/, never executes on the live Cloudflare Worker. Fix is the same blocked astro 7.5.2 major-bump chain. Not reachable: svgo here only ever processes this repo's own checked-in SVG assets at build time, never visitor-supplied input, so the scope-escape/CSS-injection and stack-overflow-DoS advisories have no attacker-controlled path in."
+  },
+  "semver@GHSA-rfgr-cjwv-66j6": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "NEW. ReDoS in node-semver's range parsing. Confirmed via `npm ls semver` this is 7 separate nested copies, all pure build/dev tooling: astro's own, sharp's own, and @wix/cli's own node-gyp chain (all three gated behind the same already-documented astro-major-bump / Node>=24.22.1 blockers), plus @astrojs/check's and @vitejs/plugin-react's own copies (devDependencies -- typecheck and build tooling only). None of these parse attacker-supplied version strings; they only parse this project's own package manifests and internal tool logic during `wix build`/`astro check`. Not reachable on the live site under any copy, and not worth a partial fix given every copy that matters is already tracked under an existing blocked finding."
+  },
+  "tar@GHSA-5qxq-cgm8-6j7r": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "NEW advisory, same already-tracked tar package/chain (@wix/cli -> node-gyp -> make-fetch-happen -> cacache -> tar), same blocker as the other tar/@wix/cli findings in this file: the only fix path (@wix/cli>=1.2.10) requires Node >=24.22.1, and this environment runs Node v22.23.5 -- confirmed again this run (`npm view @wix/cli@1.2.26 engines.node` -> \">= 24.22.1\"). Pure build/CLI tooling, never shipped to or executed by the live Cloudflare Worker. No new action beyond what's already recorded under the tar/node-gyp chain."
+  },
+  "tar@GHSA-343g-5v7x-x325": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "NEW advisory, same already-tracked tar/@wix/cli/node-gyp chain and same Node-version blocker as GHSA-5qxq-cgm8-6j7r above. No new action."
+  },
+  "vite@GHSA-p4f5-76q4-ffq7": {
+   "fixAvailable": true,
+   "lastReviewedAt": "2026-12-21",
+   "verdict": "NEW. Critical: \"Network-exposed development server permits remote code execution.\" vite is a nested dependency of astro itself and @astrojs/react's @vitejs/plugin-react (devDependency-equivalent build tooling, not imported in src/). Vite's dev server only runs locally during `astro dev`/`wix dev`; the live site is served by the pre-built SSR output on Cloudflare Workers, which never runs a vite dev server -- not reachable in production regardless. Real-world exposure even locally requires the dev server bound to a non-localhost interface and reachable by an attacker, which isn't how `wix dev` is run here. That said, the fix is clean and isolated: tested `npm install vite@6.4.6 --ignore-scripts` in a throwaway branch (fixes the vulnerable range `>=4.0.0 <6.4.6`) -- installed with zero side effects on @wix/cli, astro, or any other package, no peer-dep or major-version issues. Could not confirm a clean `npx wix build` this run: `wix_refresh_token` is unset in this environment, so `npx wix build` fails immediately on \"Missing environment variable WIX_CLIENT_ID\" regardless of this change. No PR opened per this review's build-gate rule; branch discarded. Next run: once wix_refresh_token is available, apply `npm install vite@6.4.6 --ignore-scripts`, confirm `npx wix build` succeeds, and open a PR (low risk, build-tooling-only, but still worth fixing)."
   }
  }
 }
