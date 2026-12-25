@@ -5,5 +5,4 @@ email: "hello@eatsharav.com"
 instagram_handle: "@eatsharav"
 instagram_url: "https://instagram.com/eatsharav"
 location_tag: "Greater Washington, DC Area"
-notice: "We will not be at the market this coming Sunday due to illness. We apologize for missing everyone and will be back in 2 weeks."
 ---
