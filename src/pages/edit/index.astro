@@ -1,0 +1,73 @@
+---
+// The content editor. Installable on a phone (see public/editor-app/manifest.webmanifest).
+import Editor from '../../components/editor/Editor';
+import '../../components/editor/editor.css';
+import { contentForEditor } from '../../lib/content/store';
+import { editorEmail } from '../../lib/editor-auth';
+
+export const prerender = false;
+
+const email = await editorEmail(Astro);
+const denied = Astro.url.searchParams.has('denied');
+
+let loaded: Awaited<ReturnType<typeof contentForEditor>> | null = null;
+if (email) {
+	try {
+		loaded = await contentForEditor();
+	} catch (err) {
+		console.error('Editor could not load content', err);
+	}
+}
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+		<meta name="robots" content="noindex" />
+		<meta name="theme-color" content="#ede2d3" />
+		<title>Sharav Editor</title>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/editor-app/icon-192.png" />
+		<link rel="manifest" href="/editor-app/manifest.webmanifest" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+	</head>
+	<body>
+		{
+			loaded && email ? (
+				<Editor client:only="react" content={loaded.content} id={loaded.id} email={email} />
+			) : (
+				<div class="gate">
+					<img src="/images/brand/logo-h-terracotta.svg" alt="Sharav" />
+					{email ? (
+						<>
+							<h1>Couldn't load your content</h1>
+							<p>Nothing is lost. Wix may be having trouble, so try again in a minute.</p>
+							<a class="button" href="/edit">Try again</a>
+						</>
+					) : denied ? (
+						<>
+							<h1>That account can't edit the site</h1>
+							<p>Sign out, then sign in with the Sharav email address.</p>
+							<form method="post" action="/api/auth/logout?returnToUrl=/edit">
+								<button class="button">Sign out</button>
+							</form>
+						</>
+					) : (
+						<>
+							<h1>Edit the Sharav site</h1>
+							<p>Sign in with your Sharav email address.</p>
+							<a class="button" href="/api/auth/login?returnToUrl=/api/editor/session">Sign in</a>
+						</>
+					)}
+				</div>
+			)
+		}
+	</body>
+</html>

@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import wix from "@wix/astro";
 import wixPages from "@wix/astro-pages";
 
@@ -14,6 +14,13 @@ export default defineConfig({
 
   image: {
     domains: ["static.wixstatic.com"],
+  },
+
+  env: {
+    schema: {
+      // Who can sign in to the content editor at /edit, separated by commas.
+      EDITOR_EMAILS: envField.string({ context: "server", access: "secret", default: "ethan@eatsharav.com" }),
+    },
   },
 
   output: "server",

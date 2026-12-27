@@ -1,0 +1,31 @@
+---
+// Shows unpublished edits. The editor posts its draft here, into the preview frame.
+import SitePage from '../../components/SitePage.astro';
+import { cleanContent, SECTIONS } from '../../lib/content/schema';
+import { editorEmail } from '../../lib/editor-auth';
+
+export const prerender = false;
+
+if (Astro.request.method !== 'POST' || !(await editorEmail(Astro))) return Astro.redirect('/edit');
+
+let draft: unknown;
+let section: FormDataEntryValue | null;
+try {
+	const form = await Astro.request.formData();
+	draft = JSON.parse(String(form.get('content')));
+	section = form.get('section');
+} catch {
+	return new Response('Bad draft', { status: 400 });
+}
+const { content } = cleanContent(draft);
+const anchor = SECTIONS.find(({ key }) => key === section)?.anchor ?? 'top';
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+Astro.response.headers.set('Content-Security-Policy', "frame-ancestors 'self'");
+---
+
+<SitePage content={content} />
+<script is:inline define:vars={{ anchor }}>
+	document.documentElement.style.scrollBehavior = 'auto';
+	if (anchor !== 'top') document.getElementById(anchor)?.scrollIntoView();
+</script>

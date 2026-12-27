@@ -3,6 +3,13 @@
 Notes for Claude sessions working in this repo. See `README.md` for how the site fits together
 and where content lives.
 
+## Content changes
+
+Ethan edits content at https://www.eatsharav.com/edit, and the live content is the newest row of the
+`site-content` Wix Data collection, not the files in `src/data/`. For a content request, read "Editing
+content" in the README first: changing a file in `src/data/` will not change the site.
+To work on the editor, run it with `EDITOR_LOCAL=1` so test publishes never reach the live site.
+
 ## Session setup (do this first)
 
 Before building, releasing, or running any `wix` command that talks to the Wix account
@@ -46,4 +53,4 @@ npx wix release -c "<short note>" -t minor     # publishes to the live site at e
 
 Releasing changes the live site, so only release when Ethan has asked for it. Afterward, check
 https://www.eatsharav.com (the bare domain redirects to www).
-Run `npx astro check` after editing anything in `src/data/content/*.md` (see README).
+Run `npx astro check` before releasing.
