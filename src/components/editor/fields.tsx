@@ -18,8 +18,16 @@ interface Props {
 	list?: ListTarget;
 }
 
+/**
+ * Photos added in this session, shown from the device. Wix can take a minute after an upload
+ * before it serves the photo everywhere.
+ */
+const justAdded = new Map<string, string>();
+
 /** A small version of a stored photo. Wix Media resizes by URL. */
 function thumbnail(image: string, width: number, height: number): string {
+	const local = justAdded.get(image);
+	if (local) return local;
 	const id = image.match(/^wix:image:\/\/v1\/([^/]+)\//)?.[1];
 	if (!id) return image;
 	return `https://static.wixstatic.com/media/${id}/v1/fill/w_${width},h_${height},al_c,q_80/${id.replace('~', '_')}`;
@@ -268,15 +276,17 @@ function PhotoInput({ field, value, onChange, onError, help }: Props & { help: R
 		if (!file) return;
 		setUploading(true);
 		try {
+			const photo = await shrink(file);
 			const response = await fetch('/api/editor/photo', {
 				method: 'POST',
 				headers: { 'Content-Type': 'image/jpeg' },
-				body: await shrink(file),
+				body: photo,
 			});
 			const data = await response.json().catch(() => ({}));
 			if (!response.ok) {
 				throw Object.assign(new Error(data.error ?? "Couldn't upload that photo. Try again."), { status: response.status });
 			}
+			justAdded.set(data.image, URL.createObjectURL(photo));
 			onChange(data.image);
 		} catch (err) {
 			onError(err);
@@ -301,6 +311,7 @@ function PhotoInput({ field, value, onChange, onError, help }: Props & { help: R
 					</button>
 				)}
 			</div>
+			{justAdded.has(value) && <small className="hint">New photos can take a minute to show in the preview and on the site.</small>}
 			{help}
 		</div>
 	);

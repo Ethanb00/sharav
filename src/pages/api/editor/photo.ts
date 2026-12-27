@@ -25,18 +25,9 @@ export const POST: APIRoute = async (context) => {
 		if (!response.ok) throw new Error(`Wix Media answered ${response.status}`);
 		const { file } = await response.json();
 		const { width, height } = file.media.image.image;
-		await untilReady(file.url);
 		return json(200, { image: `wix:image://v1/${file.id}/${fileName}#originWidth=${width}&originHeight=${height}` });
 	} catch (err) {
 		console.error('Photo upload failed', err);
 		return json(500, { error: "Couldn't upload that photo. Try again." });
 	}
 };
-
-/** Wix needs a moment to process an upload before the photo can be shown. */
-async function untilReady(url: string) {
-	for (let attempt = 0; attempt < 8; attempt++) {
-		if ((await fetch(url, { method: 'HEAD' })).ok) return;
-		await new Promise((resolve) => setTimeout(resolve, 700));
-	}
-}

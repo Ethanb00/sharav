@@ -88,7 +88,7 @@ function complete(saved: SiteContent, defaults: SiteContent): SiteContent {
 /** What the editor opens with. Throws if saved content can't be read, so it is never overwritten. */
 export async function contentForEditor(): Promise<{ content: SiteContent; id: string | null }> {
 	const [saved, defaults] = await Promise.all([store.latest(), defaultContent()]);
-	return saved ? { content: complete(saved.content, defaults), id: saved.id } : { content: defaults, id: null };
+	return { content: complete(saved?.content ?? defaults, defaults), id: saved?.id ?? null };
 }
 
 let lastGood: SiteContent | null = null;
