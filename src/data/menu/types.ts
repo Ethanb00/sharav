@@ -15,7 +15,7 @@ export interface MenuItem {
 	/** Portion shown after the price, e.g. '8 oz' renders as "$10 · 8 oz". Optional. */
 	size?: string;
 	description: string;
-	/** Small label above the description, e.g. 'The hot one'. Optional. */
+	/** Small label above the description, e.g. 'The one with a kick'. Optional. */
 	eyebrow?: string;
 	/** Show the dish as a compact dark card in the side stack instead of a photo card. */
 	dark?: 'espresso' | 'olive';
