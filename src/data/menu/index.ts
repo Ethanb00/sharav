@@ -14,5 +14,5 @@ export type { MenuItem };
  */
 const ALL_ITEMS: MenuItem[] = [zhug, hummus, babaGanoush, muhammara, roastedZaatarCarrot, pita];
 
-/** The dishes currently on the menu, in display order. */
-export const MENU_ITEMS: MenuItem[] = ALL_ITEMS.filter((item) => !item.hidden).sort((a, b) => a.order - b.order);
+/** Every dish, in display order, including hidden ones. */
+export const MENU_ITEMS_ALL: MenuItem[] = [...ALL_ITEMS].sort((a, b) => a.order - b.order);

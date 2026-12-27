@@ -7,114 +7,63 @@ Headless**.
 ## How it fits together
 
 - **Code**: this repo (`Ethanb00/sharav`) — an Astro project, source-controlled here as usual.
-- **Backend**: Wix Forms (catering-quote and newsletter submissions) and a small Wix Data
-  collection (Market Schedule), managed from the [Wix dashboard](https://manage.wix.com/), no
-  custom admin panel or OAuth proxy needed. The menu itself (dishes and prices) lives in this repo,
-  see [Updating the menu](#updating-the-menu).
+- **Content**: edited at [eatsharav.com/edit](https://www.eatsharav.com/edit) and saved in a Wix Data
+  collection (`site-content`). Publishing there updates the site right away, with no build or release.
+- **Forms**: Wix Forms (catering-quote and newsletter submissions), managed from the
+  [Wix dashboard](https://manage.wix.com/).
 - **Hosting**: published to Wix via the Wix CLI (`npm run release`).
 
 ## Structure
 
-Standard Wix-managed Astro layout — see `wix.config.json`, `astro.config.mjs`, and `src/pages/`
-for the actual routes. Form submissions and descriptive schedule rows live in Wix (Forms / Data);
-the menu, most page copy, and this season's specific market dates are source-controlled in
-`src/data/menu/*.ts` and `src/data/content/*.md`.
-See [Editing content](#editing-content) for where each kind of change belongs.
+Standard Wix-managed Astro layout, see `wix.config.json`, `astro.config.mjs`, and `src/pages/`
+for the actual routes.
+
+| Path | What it is |
+| --- | --- |
+| `src/components/SitePage.astro` | The whole public page: layout, styling, forms |
+| `src/lib/content/schema.ts` | Every editable field. Drives the editor's forms and the server's checks |
+| `src/lib/content/store.ts` | Loads and saves content in Wix Data |
+| `src/lib/content/defaults.ts` | Starting content, read from `src/data/` |
+| `src/lib/editor-auth.ts` | Who can sign in to the editor |
+| `src/components/editor/`, `src/pages/edit/`, `src/pages/api/editor/` | The editor itself |
 
 ## Editing content
 
-The most commonly touched pieces of content live in specific, predictable places:
+Use the editor: <https://www.eatsharav.com/edit>. It covers the menu, market dates, announcement
+banner, photos, and all page copy. On Android, open it in Chrome and choose "Install app" (or "Add to
+Home screen") from the Chrome menu.
 
-- **The menu** (dish names, prices, sizes, descriptions, photos, order, "hot"/"signature"
-  tags): `src/data/menu/*.ts`, one file per dish. See [Updating the menu](#updating-the-menu).
-- **Hero photo** (the large image on the homepage banner): the `HERO_IMAGE_ID` constant near
-  the top of `src/pages/index.astro` — a standalone Wix Media asset id, independent of any
-  dish's photo.
-- **Market Schedule**: two separate systems that both render on the "Find Us" section — see
-  [Market Schedule](#market-schedule) below.
-- **Form submissions** (catering requests, newsletter signups): Wix dashboard → Contacts / Forms.
-- **Most page copy** (headings, intros, eyebrows, FAQ, footer links, the "Our Story" and "Meet
-  the Chef" sections): `src/data/content/*.md` — see [Editing copy](#editing-copy-content-collections)
-  below. Layout, styling, and anything not sourced from those files (menus, cart logic, the hero
-  image id) is still in `src/pages/index.astro`.
+- **Sign-in** is Wix member login, limited to the verified email addresses in the `EDITOR_EMAILS`
+  environment variable (default `ethan@eatsharav.com`, separate several with commas). A session lasts
+  60 days. Taking an address off the list ends its session at the next release.
+- **Every publish is a new row** in `site-content` holding all of the site's content. The newest row is
+  live, and older ones are listed under "Past versions".
+- **Photos** go to the Wix Media Manager.
+- **Form submissions** are in the Wix dashboard under Contacts / Forms.
 
-### Updating the menu
+**Editing `src/data/` does not change the site once something has been published from the editor.**
+Those files (`content/*.md`, `menu/*.ts`) are the starting content, and the fallback if Wix Data can't
+be reached. To change content without the editor, add a row to `site-content` that copies the newest
+row's `content` with your change made. Don't edit or delete existing rows, they are the history.
 
-Each dish is one small file in `src/data/menu/` (`hummus.ts`, `zhug.ts`, etc.), and that file is
-the only place the site reads it from. Nothing in Wix Stores needs to match.
+### Making something new editable
 
-```ts
-const hummus: MenuItem = {
-	name: 'Hummus',
-	sku: 'hummus',          // short id, only used for styling
-	order: 1,               // position on the menu, lowest first
-	price: 10,              // dollars
-	size: '8 oz',           // shown as "$10 · 8 oz"; leave out for just "$10"
-	description: '...',
-	eyebrow: 'Our signature dish', // optional small label
-	image: 'wix:image://...',      // optional, see below
-	// dark: 'espresso',    // optional: show as a compact dark card instead of a photo card
-	// hidden: true,        // optional: take it off the menu for now
-};
-```
+1. Add the field to its section in `src/lib/content/schema.ts`, and to the `SiteContent` type there.
+2. Give it a starting value in `src/lib/content/defaults.ts`. Versions saved before the field existed
+   use this value.
+3. Use it in `src/components/SitePage.astro`.
 
-- **Change a price, size, or description**: edit that dish's file.
-- **Take a dish off for a while**: add `hidden: true` to its file.
-- **Add a dish**: copy an existing file, edit it, then import it and add it to the list in
-  `src/data/menu/index.ts`.
-- **Photos**: `image` is either a Wix Media asset id (open the photo in the Wix Media Manager →
-  "Copy Media ID" → paste the `wix:image://...` string) or a path under `public/images/` (e.g.
-  `/images/dishes/hummus.jpg`). Leave it empty to show the "Photo coming soon" placeholder.
+### The `site-content` collection
 
-### Editing copy (content collections)
-
-Most section copy — eyebrows, headings, intros, button labels — is not hardcoded in
-`index.astro`. It's pulled from `src/data/content/*.md` via Astro content collections
-(`src/content.config.ts`, the `docs` collection). Each file's name is its id
-(`our-story.md` → `getEntry('docs', 'our-story')`); the frontmatter fields are read directly
-(`story.heading`), and the markdown body — if the page renders one — becomes the section's
-prose. There's no schema, so a field can be added to a `.md` file and referenced in
-`index.astro` (or the reverse) freely, but that also means a **typo in a frontmatter key fails
-silently** (renders as blank, not an error) — run `npx astro check` after editing a content file
-to catch broken YAML before it ships (this has already caught real mistakes, e.g. mismatched
-quotes around a pull-quote).
-
-Two files worth knowing about specifically:
-
-- **`src/data/content/our-story.md`** — the Mizrahi history section ("Our Story" / "Why we cook
-  this food"). The markdown body is the main prose; `why_label`/`why_text` are the small callout
-  box at the end. `story.caption` and `story.byline` are also used by the chef section below.
-- **`src/data/content/chef.md`** — the "Meet the Chef" bio. `pull_quote` +
-  `quote_attribution` render as the large full-bleed quote break; `epilogue` is the italic
-  closing line. `family_caption` labels the family photo (see below).
-
-Both sections float a photo at the top of their body copy so the text wraps around it (the
-`<figure class="float-figure float-left|float-right">` markup in `index.astro`, just before
-`<StoryContent />` / `<ChefContent />`). The chef section's family photo is optional: it only
-renders if `public/images/photo-family.jpg` exists on disk (checked at build time via
-`fs.existsSync` in `index.astro`'s frontmatter) — delete the file and the layout collapses back
-to a single column automatically, no code change needed.
-
-### Market Schedule
-
-The "Find Us" schedule section is built from **two independent sources** that both render,
-stacked:
-
-1. **Specific market dates** (e.g. "every other Sunday through the season") — `market_dates` in
-   `src/data/content/find.md`, a plain YAML list of dates (`"September 6, 2026"`, etc.), plus
-   `schedule_time` for the shared line above them (`"Sundays, 9AM–1PM"`). This is what to edit
-   each season when the calendar changes — it's source-controlled, not in Wix.
-2. **Descriptive rows** (venue name, pickup logistics, hours) — the live Wix Data collection
-   (dashboard → Content Manager → Market Schedule). This is for the kind of row that doesn't
-   change every season.
-
-If `market_dates` is empty, `find.schedule_empty` is shown instead as a plain fallback message.
+Admin-only for reading and writing; the server uses elevated calls. Fields: `content` (object) and
+`savedBy` (text). The older `market-schedule` collection is only read for the starting content.
 
 ## Running locally
 
 ```bash
 npm install --ignore-scripts   # --ignore-scripts skips sharp's native build (unused here)
 npm run dev                    # wix dev — local dev server
+EDITOR_LOCAL=1 npm run dev     # same, with /edit open and publishes kept in memory, not on the live site
 ```
 
 ## Deploying
@@ -123,4 +72,6 @@ npm run dev                    # wix dev — local dev server
 npm run build     # wix build
 npm run release   # wix release — publishes to the live Wix site
 ```
+
+Only code changes need this. Content published from the editor is live immediately.
 
