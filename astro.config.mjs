@@ -20,6 +20,10 @@ export default defineConfig({
     schema: {
       // Who can sign in to the content editor at /edit, separated by commas.
       EDITOR_EMAILS: envField.string({ context: "server", access: "secret", default: "ethan@eatsharav.com" }),
+      // Microsoft sign-in for the editor (see README). The button shows once all three are set.
+      MICROSOFT_TENANT_ID: envField.string({ context: "server", access: "secret", optional: true }),
+      MICROSOFT_CLIENT_ID: envField.string({ context: "server", access: "secret", optional: true }),
+      MICROSOFT_EDITORS: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
 

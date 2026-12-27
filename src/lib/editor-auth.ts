@@ -4,8 +4,8 @@ import { members } from '@wix/members';
 import { isLocal } from './content/store';
 
 /**
- * Who can use the editor. Sign-in itself is Wix's member login; after it, the member's verified
- * email is checked against EDITOR_EMAILS and the editor sets its own signed cookie, which lasts
+ * Who can use the editor. Sign-in itself is Microsoft (see microsoft-sign-in.ts) or Wix's member
+ * login; after it, the person's verified email is checked against EDITOR_EMAILS and the editor sets its own signed cookie, which lasts
  * long enough that the phone app isn't asking for a password every time it opens.
  */
 const COOKIE = 'sharavEditor';
@@ -51,6 +51,12 @@ export async function startEditorSession({ cookies }: Pick<APIContext, 'cookies'
 	} catch {
 		return false; // not logged in
 	}
+	return grantEditorSession({ cookies }, email);
+}
+
+/** Sets the editor cookie for an email that sign-in has already proven. */
+export async function grantEditorSession({ cookies }: Pick<APIContext, 'cookies'>, provenEmail: string): Promise<boolean> {
+	const email = provenEmail.toLowerCase();
 	if (!email || !allowed().includes(email)) return false;
 
 	const maxAge = DAYS * 24 * 60 * 60;
