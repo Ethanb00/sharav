@@ -510,6 +510,11 @@ dialog::backdrop {
 	height: 48px;
 	margin-bottom: 12px;
 }
+.gate .microsoft {
+	border-color: var(--line);
+	background: #fff;
+	color: var(--espresso);
+}
 .gate form {
 	margin: 0;
 }

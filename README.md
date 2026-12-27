@@ -33,7 +33,7 @@ Use the editor: <https://www.eatsharav.com/edit>. It covers the menu, market dat
 banner, photos, and all page copy. On Android, open it in Chrome and choose "Install app" (or "Add to
 Home screen") from the Chrome menu.
 
-- **Sign-in** is Wix member login, limited to the verified email addresses in the `EDITOR_EMAILS`
+- **Sign-in** is Microsoft (below) or Wix member login, limited to the verified email addresses in the `EDITOR_EMAILS`
   environment variable (default `ethan@eatsharav.com`, separate several with commas). A session lasts
   60 days. Taking an address off the list ends its session at the next release.
 - **Every publish is a new row** in `site-content` holding all of the site's content. The newest row is
@@ -45,6 +45,17 @@ Home screen") from the Chrome menu.
 Those files (`content/*.md`, `menu/*.ts`) are the starting content, and the fallback if Wix Data can't
 be reached. To change content without the editor, add a row to `site-content` that copies the newest
 row's `content` with your change made. Don't edit or delete existing rows, they are the history.
+
+### Microsoft sign-in
+
+The "Sign in with Microsoft" button uses an app registration in Sharav's Microsoft 365 directory
+([Entra admin center](https://entra.microsoft.com), App registrations, "Sharav Editor"): single tenant,
+platform Web, redirect URI `https://www.eatsharav.com/api/editor/microsoft`, "ID tokens" turned on. It has
+no client secret, so nothing expires. The button shows once these are set with `wix env set` and released:
+
+- `MICROSOFT_TENANT_ID` and `MICROSOFT_CLIENT_ID`: the directory and application ids.
+- `MICROSOFT_EDITORS`: who can edit, as `<user object id>=<email>`, separated by commas. The email also
+  has to be in `EDITOR_EMAILS`.
 
 ### Making something new editable
 

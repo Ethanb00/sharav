@@ -4,11 +4,12 @@ import Editor from '../../components/editor/Editor';
 import '../../components/editor/editor.css';
 import { contentForEditor } from '../../lib/content/store';
 import { editorEmail } from '../../lib/editor-auth';
+import { microsoftEnabled } from '../../lib/microsoft-sign-in';
 
 export const prerender = false;
 
 const email = await editorEmail(Astro);
-const denied = Astro.url.searchParams.has('denied');
+const denied = Astro.url.searchParams.get('denied');
 
 let loaded: Awaited<ReturnType<typeof contentForEditor>> | null = null;
 if (email) {
@@ -51,6 +52,12 @@ Astro.response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
 							<p>Nothing is lost. Wix may be having trouble, so try again in a minute.</p>
 							<a class="button" href="/edit">Try again</a>
 						</>
+					) : denied === 'microsoft' ? (
+						<>
+							<h1>Microsoft sign-in didn't work</h1>
+							<p>Try again, and pick the Sharav account if Microsoft shows more than one.</p>
+							<a class="button" href="/api/editor/microsoft">Try again</a>
+						</>
 					) : denied ? (
 						<>
 							<h1>That account can't edit the site</h1>
@@ -63,7 +70,20 @@ Astro.response.headers.set('Content-Security-Policy', "frame-ancestors 'none'");
 						<>
 							<h1>Edit the Sharav site</h1>
 							<p>Sign in with your Sharav email address.</p>
-							<a class="button" href="/api/auth/login?returnToUrl=/api/editor/session">Sign in</a>
+							{microsoftEnabled && (
+								<a class="button microsoft" href="/api/editor/microsoft">
+									<svg viewBox="0 0 21 21" width="18" height="18" aria-hidden="true">
+										<path fill="#f25022" d="M0 0h10v10H0z" />
+										<path fill="#7fba00" d="M11 0h10v10H11z" />
+										<path fill="#00a4ef" d="M0 11h10v10H0z" />
+										<path fill="#ffb900" d="M11 11h10v10H11z" />
+									</svg>
+									Sign in with Microsoft
+								</a>
+							)}
+							<a class={microsoftEnabled ? 'button outline' : 'button'} href="/api/auth/login?returnToUrl=/api/editor/session">
+								{microsoftEnabled ? 'Use a password instead' : 'Sign in'}
+							</a>
 						</>
 					)}
 				</div>
